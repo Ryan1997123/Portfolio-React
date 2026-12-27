@@ -78,6 +78,17 @@ import imaavyMobileGetStarted from "../assets/imaavy caregiver/3_12_2.11 Get Sta
 import imaavyMobileResources from "../assets/imaavy caregiver/3_14_2.13 Resources.png";
 import imaavyMobileLookup from "../assets/imaavy caregiver/3_18_2.19 Lookup.png";
 import imaavyMobileLookupMap from "../assets/imaavy caregiver/3_18_2.19 Lookup-1.png";
+import aarUserFlow from "../assets/aar/src/assets/aar/user-flow.webp";
+import aarSitemap from "../assets/aar/src/assets/aar/sitemap.webp";
+import aarWireframeHome from "../assets/aar/src/assets/aar/wireframe-home.webp";
+import aarVisualDirections from "../assets/aar/src/assets/aar/visual-directions.webp";
+import aarInquiryForm from "../assets/aar/src/assets/aar/inquiry-form.webp";
+import aarResidentialDesktop from "../assets/aar/src/assets/aar/residential-desktop.webp";
+import aarPortfolioDesktop from "../assets/aar/src/assets/aar/portfolio-desktop.webp";
+import aarProfessionalsDesktop from "../assets/aar/src/assets/aar/professionals-desktop.webp";
+import aarHomeMobile from "../assets/aar/src/assets/aar/home-mobile.webp";
+import aarProjectMobile from "../assets/aar/src/assets/aar/project-mobile.webp";
+import aarInquiryMobile from "../assets/aar/src/assets/aar/inquiry-mobile.webp";
 import { getHeroImageSource } from "../data/project-images";
 import { projects } from "../data/projects";
 import { useLanguage } from "../lib/LanguageContext";
@@ -173,6 +184,17 @@ const caseStudyImages = {
   "imaavy-caregiver-mobile-resources": imaavyMobileResources,
   "imaavy-caregiver-mobile-lookup": imaavyMobileLookup,
   "imaavy-caregiver-mobile-lookup-map": imaavyMobileLookupMap,
+  "aar-user-flow": aarUserFlow,
+  "aar-sitemap": aarSitemap,
+  "aar-wireframe-home": aarWireframeHome,
+  "aar-visual-directions": aarVisualDirections,
+  "aar-inquiry-form": aarInquiryForm,
+  "aar-residential-desktop": aarResidentialDesktop,
+  "aar-portfolio-desktop": aarPortfolioDesktop,
+  "aar-professionals-desktop": aarProfessionalsDesktop,
+  "aar-home-mobile": aarHomeMobile,
+  "aar-project-mobile": aarProjectMobile,
+  "aar-inquiry-mobile": aarInquiryMobile,
   ...sftFinalImages,
 };
 
@@ -197,7 +219,7 @@ function resolveCaseStudyImage(imageKey) {
 }
 
 export function CaseStudyPage() {
-  const { t, translateProject } = useLanguage();
+  const { lang, t, translateProject } = useLanguage();
   const { slug } = useParams();
   const projectIndex = projects.findIndex((item) => item.slug === slug);
   const rawProject = projects[projectIndex];
@@ -440,7 +462,7 @@ export function CaseStudyPage() {
                   delay: prefersReducedMotion ? 0 : 0.22,
                 }}
               >
-                {t("processSub")}
+                {(lang === "en" && project.processHeading) || t("processSub")}
               </motion.h2>
             </div>
             <CaseStudyCopy
@@ -506,7 +528,7 @@ export function CaseStudyPage() {
                   delay: prefersReducedMotion ? 0 : 0.22,
                 }}
               >
-                {t("solutionSub")}
+                {(lang === "en" && project.solutionHeading) || t("solutionSub")}
               </motion.h2>
             </div>
             <CaseStudyCopy

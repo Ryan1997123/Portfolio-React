@@ -1,5 +1,60 @@
 export const projects = [
   {
+    slug: 'aar-construction',
+    title: 'AAR Construction',
+    category: 'PRODUCT DESIGN / RESPONSIVE WEBSITE',
+    type: 'website',
+    year: '2026',
+    summary: 'A full website redesign for a New York general contractor, from first meeting to live site.',
+    description: 'AAR Construction is a family-owned general contractor serving New York City, Yonkers, and Westchester. I redesigned and built their website, replacing a single dated page with a full site that puts their work first.',
+    role: 'UX/UI design, user research, and front-end development',
+    thumbnail: { mockup: 'responsive', screens: ['aar-desktop', 'aar-mobile'], url: 'aarconstructioncorp.com' },
+    liveUrl: 'https://www.aarconstructioncorp.com/',
+    color: 'cyan',
+    outcomes: ['One-page site rebuilt as a full website', 'Clear paths for three audiences', '11 projects in one portfolio'],
+    overview: [
+      'AAR Construction is a family-owned general contractor serving New York City, Yonkers, and Westchester.',
+      'I redesigned and built their website, replacing a single dated page with a full site that puts their work first.',
+    ],
+    problem: [
+      'Homeowners want to see finished homes and ask for an estimate. Architects and developers want proof that AAR can build from their drawings.',
+      'The old site put everyone on one page, and it wasn’t responsive.',
+    ],
+    research: [
+      'I audited the old site, then created three personas and mapped their journeys: a homeowner couple, a high-end New York City client, and an architect.',
+      'That work shaped the user flow and sitemap.',
+    ],
+    researchImages: [
+      { label: 'User flow', image: 'aar-user-flow' },
+      { label: 'Sitemap', image: 'aar-sitemap' },
+    ],
+    processHeading: 'From wireframes to one clear direction.',
+    process: [
+      'I wireframed the main pages, then designed three visual directions for the client to compare.',
+      'After they chose one, their feedback made it simpler: separate bid and estimate forms became a single inquiry form.',
+    ],
+    processImages: [
+      { label: 'Low-fidelity wireframe', image: 'aar-wireframe-home' },
+      { label: 'Three visual directions', image: 'aar-visual-directions' },
+    ],
+    solutionHeading: 'A site that shows the work first.',
+    solution: [
+      'Residential, Commercial, and Professionals each have their own page, and all three lead to the same inquiry form.',
+      'Large project photos do most of the talking. I designed every page for desktop and mobile.',
+    ],
+    solutionImage: 'One inquiry form for every audience',
+    solutionImageKey: 'aar-inquiry-form',
+    finalImageLayout: 'screenshots',
+    finalImages: [
+      { label: 'Residential', image: 'aar-residential-desktop', device: 'desktop' },
+      { label: 'Portfolio', image: 'aar-portfolio-desktop', device: 'desktop' },
+      { label: 'Professionals', image: 'aar-professionals-desktop', device: 'desktop' },
+      { label: 'Home on mobile', image: 'aar-home-mobile', device: 'phone' },
+      { label: 'Project page on mobile', image: 'aar-project-mobile', device: 'phone' },
+      { label: 'Inquiry form on mobile', image: 'aar-inquiry-mobile', device: 'phone' },
+    ],
+  },
+  {
     slug: 'velocity',
     protected: true,
     title: 'ICOTYDE withMe HCP',

@@ -16,6 +16,8 @@ import gamingProductThumb from "../assets/thumbnails/gaming-product.webp";
 import melodyDiscoverThumb from "../assets/melody/discover.png";
 import melodyDropThumb from "../assets/melody/drop-pick-a-song.png";
 import melodyAvatarThumb from "../assets/melody/avatar-editor.png";
+import aarDesktopThumb from "../assets/aar/src/assets/aar/thumb-desktop.webp";
+import aarMobileThumb from "../assets/aar/src/assets/aar/thumb-mobile.webp";
 
 export const heroImages = {
   "gaming-gear-highfidelity": gamingGearHighFidelity,
@@ -29,6 +31,8 @@ export const heroImages = {
 };
 
 export const thumbnailImages = {
+  "aar-desktop": aarDesktopThumb,
+  "aar-mobile": aarMobileThumb,
   "icotyde-desktop": icotydeDesktopThumb,
   "imaavy-desktop": imaavyDesktopThumb,
   "imaavy-mobile": imaavyMobileThumb,
