@@ -80,6 +80,12 @@ import imaavyMobileLookup from "../assets/imaavy caregiver/3_18_2.19 Lookup.png"
 import imaavyMobileLookupMap from "../assets/imaavy caregiver/3_18_2.19 Lookup-1.png";
 import aarOldSiteDesktop from "../assets/aar/old-site/old-site-desktop.webp";
 import aarOldSiteMobile from "../assets/aar/old-site/old-site-mobile.webp";
+import aarSiteAudit from "../assets/aar/research/site-audit.webp";
+import aarPersonaHomeowners from "../assets/aar/research/persona-homeowners.webp";
+import aarPersonaHighEnd from "../assets/aar/research/persona-high-end.webp";
+import aarPersonaArchitect from "../assets/aar/research/persona-architect.webp";
+import aarJourneyHomeowners from "../assets/aar/research/journey-homeowners.webp";
+import aarJourneyArchitect from "../assets/aar/research/journey-architect.webp";
 import aarUserFlow from "../assets/aar/src/assets/aar/user-flow.webp";
 import aarSitemap from "../assets/aar/src/assets/aar/sitemap.webp";
 import aarWireframeHome from "../assets/aar/src/assets/aar/wireframe-home.webp";
@@ -188,6 +194,12 @@ const caseStudyImages = {
   "imaavy-caregiver-mobile-lookup-map": imaavyMobileLookupMap,
   "aar-old-site-desktop": aarOldSiteDesktop,
   "aar-old-site-mobile": aarOldSiteMobile,
+  "aar-site-audit": aarSiteAudit,
+  "aar-persona-homeowners": aarPersonaHomeowners,
+  "aar-persona-high-end": aarPersonaHighEnd,
+  "aar-persona-architect": aarPersonaArchitect,
+  "aar-journey-homeowners": aarJourneyHomeowners,
+  "aar-journey-architect": aarJourneyArchitect,
   "aar-user-flow": aarUserFlow,
   "aar-sitemap": aarSitemap,
   "aar-wireframe-home": aarWireframeHome,
@@ -987,7 +999,7 @@ function CaseStudyImageGrid({ items, project, prefersReducedMotion, onOpen }) {
             color={project.color}
             label={label}
             image={image}
-            index={index}
+            index={index % 2}
             prefersReducedMotion={prefersReducedMotion}
             onOpen={() =>
               onOpen({

@@ -26,18 +26,24 @@ export const projects = [
     ],
     research: [
       'I audited the old site, then created three personas and mapped their journeys: a homeowner couple, a high-end New York City client, and an architect.',
-      'That work shaped the user flow and sitemap.',
+      'The architect’s journey called for a clear path for professionals and a PDF portfolio to share with clients. Both are on the live site.',
     ],
     researchImages: [
-      { label: 'User flow', image: 'aar-user-flow' },
-      { label: 'Sitemap', image: 'aar-sitemap' },
+      { label: 'Old site audit', image: 'aar-site-audit' },
+      { label: 'Persona: homeowner couple', image: 'aar-persona-homeowners' },
+      { label: 'Persona: high-end client', image: 'aar-persona-high-end' },
+      { label: 'Persona: architect', image: 'aar-persona-architect' },
+      { label: 'Journey map: homeowners', image: 'aar-journey-homeowners' },
+      { label: 'Journey map: architect', image: 'aar-journey-architect' },
     ],
     processHeading: 'From wireframes to one clear direction.',
     process: [
-      'I wireframed the main pages, then designed three visual directions for the client to compare.',
+      'I turned the research into a user flow and sitemap, wireframed the main pages, then designed three visual directions for the client to compare.',
       'After they chose one, their feedback made it simpler: separate bid and estimate forms became a single inquiry form.',
     ],
     processImages: [
+      { label: 'User flow', image: 'aar-user-flow' },
+      { label: 'Sitemap', image: 'aar-sitemap' },
       { label: 'Low-fidelity wireframe', image: 'aar-wireframe-home' },
       { label: 'Three visual directions', image: 'aar-visual-directions' },
     ],
