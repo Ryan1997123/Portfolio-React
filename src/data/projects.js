@@ -20,6 +20,10 @@ export const projects = [
       'Homeowners want to see finished homes and ask for an estimate. Architects and developers want proof that AAR can build from their drawings.',
       'The old site put everyone on one page, and it wasn’t responsive.',
     ],
+    problemImages: [
+      { label: 'Old site: one page for everyone', image: 'aar-old-site-desktop' },
+      { label: 'Old site: cut off on phones', image: 'aar-old-site-mobile' },
+    ],
     research: [
       'I audited the old site, then created three personas and mapped their journeys: a homeowner couple, a high-end New York City client, and an architect.',
       'That work shaped the user flow and sitemap.',

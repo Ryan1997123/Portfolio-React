@@ -78,6 +78,8 @@ import imaavyMobileGetStarted from "../assets/imaavy caregiver/3_12_2.11 Get Sta
 import imaavyMobileResources from "../assets/imaavy caregiver/3_14_2.13 Resources.png";
 import imaavyMobileLookup from "../assets/imaavy caregiver/3_18_2.19 Lookup.png";
 import imaavyMobileLookupMap from "../assets/imaavy caregiver/3_18_2.19 Lookup-1.png";
+import aarOldSiteDesktop from "../assets/aar/old-site/old-site-desktop.webp";
+import aarOldSiteMobile from "../assets/aar/old-site/old-site-mobile.webp";
 import aarUserFlow from "../assets/aar/src/assets/aar/user-flow.webp";
 import aarSitemap from "../assets/aar/src/assets/aar/sitemap.webp";
 import aarWireframeHome from "../assets/aar/src/assets/aar/wireframe-home.webp";
@@ -184,6 +186,8 @@ const caseStudyImages = {
   "imaavy-caregiver-mobile-resources": imaavyMobileResources,
   "imaavy-caregiver-mobile-lookup": imaavyMobileLookup,
   "imaavy-caregiver-mobile-lookup-map": imaavyMobileLookupMap,
+  "aar-old-site-desktop": aarOldSiteDesktop,
+  "aar-old-site-mobile": aarOldSiteMobile,
   "aar-user-flow": aarUserFlow,
   "aar-sitemap": aarSitemap,
   "aar-wireframe-home": aarWireframeHome,
@@ -409,7 +413,14 @@ export function CaseStudyPage() {
             body={project.problem}
             index={1}
             prefersReducedMotion={prefersReducedMotion}
-          />
+          >
+            <CaseStudyImageGrid
+              items={project.problemImages}
+              project={project}
+              prefersReducedMotion={prefersReducedMotion}
+              onOpen={openLightbox}
+            />
+          </CaseStudySection>
           <CaseStudySection
             number="03"
             title={t("researchLabel").replace(/^03 \/ /, "")}
