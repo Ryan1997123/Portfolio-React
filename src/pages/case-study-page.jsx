@@ -84,6 +84,7 @@ import tremfyaAxialInvolvementDesktop from "../assets/tremfya/axial-involvement-
 import tremfyaEarlyDiagnosisMobile from "../assets/tremfya/early-diagnosis-mobile.webp";
 import tremfyaMenuOpenMobile from "../assets/tremfya/menu-open-mobile.webp";
 import tremfyaAxialInvolvementMobile from "../assets/tremfya/axial-involvement-mobile.webp";
+import itpBannerPoster from "../assets/itp/banner-poster.webp";
 import aarOldSiteDesktop from "../assets/aar/old-site/old-site-desktop.webp";
 import aarOldSiteMobile from "../assets/aar/old-site/old-site-mobile.webp";
 import aarSiteAudit from "../assets/aar/research/site-audit.webp";
@@ -204,6 +205,7 @@ const caseStudyImages = {
   "tremfya-early-diagnosis-mobile": tremfyaEarlyDiagnosisMobile,
   "tremfya-menu-open-mobile": tremfyaMenuOpenMobile,
   "tremfya-axial-involvement-mobile": tremfyaAxialInvolvementMobile,
+  "itp-banner-poster": itpBannerPoster,
   "aar-old-site-desktop": aarOldSiteDesktop,
   "aar-old-site-mobile": aarOldSiteMobile,
   "aar-site-audit": aarSiteAudit,
@@ -235,6 +237,7 @@ const PRODUCT_TYPES = {
   "INTERACTIVE EXPERIENCE": "Interactive experience",
   "GRAPHIC DESIGN": "Graphic design",
   "SAAS PLATFORM": "SaaS platform",
+  "DISPLAY AD": "Animated banner",
 };
 
 function getProductType(category) {
@@ -575,6 +578,12 @@ export function CaseStudyPage() {
                 delay: prefersReducedMotion ? 0 : 0.28,
               }}
             />
+            {project.solutionVideo && (
+              <CaseStudyVideo
+                video={project.solutionVideo}
+                prefersReducedMotion={prefersReducedMotion}
+              />
+            )}
             {!project.figmaEmbedAtEnd && (project.figmaEmbed || project.solutionImage) && (project.figmaEmbed ? (
               <FigmaEmbed
                 src={project.figmaEmbed}
@@ -793,6 +802,46 @@ function CaseStudySection({
       />
       {children}
     </motion.section>
+  );
+}
+
+function CaseStudyVideo({ video, prefersReducedMotion }) {
+  const videoRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    if (!prefersReducedMotion) videoRef.current?.play().catch(() => {});
+  }, [prefersReducedMotion]);
+
+  const togglePlay = () => {
+    const element = videoRef.current;
+    if (!element) return;
+    if (element.paused) element.play().catch(() => {});
+    else element.pause();
+  };
+
+  return (
+    <figure className="case-study-video">
+      <video
+        ref={videoRef}
+        src={video.src}
+        poster={resolveCaseStudyImage(video.poster)}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={video.label}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
+      <figcaption>
+        <span>{video.label}</span>
+        <button type="button" onClick={togglePlay}>
+          {playing ? "Pause" : "Play"}
+          <span className="sr-only"> video</span>
+        </button>
+      </figcaption>
+    </figure>
   );
 }
 

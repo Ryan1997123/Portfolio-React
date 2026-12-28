@@ -365,6 +365,43 @@ export const projects = [
     ],
   },
   {
+    slug: 'itp-animated-banner',
+    title: 'ITP Animated Banner',
+    category: 'MOTION DESIGN / DISPLAY AD',
+    type: 'graphic',
+    year: '2026',
+    summary: 'A 15-second animated banner for Novartis that tells a story in a space 90 pixels tall.',
+    description: 'I owned the animation for a Novartis banner about immune thrombocytopenia (ITP), from the first move to the file handed off for development.',
+    role: 'Animation owner, through to handoff',
+    tools: 'Figma, Google Web Designer',
+    heroImage: 'itp-banner-frames',
+    color: 'rose',
+    outcomes: ['52 KB, about a third of the 150 KB limit', 'Passed every Display & Video 360 check', 'Handed off with a video, storyboard, backup image and notes'],
+    overview: [
+      'Novartis needed an animated banner for healthcare professionals about immune thrombocytopenia (ITP), a rare blood disorder.',
+      'I owned the animation and made it for our head of design.',
+    ],
+    problem: [
+      'The banner is 728 by 90 pixels and runs for 15 seconds. In that space it had to set up an idea, finish it and ask for a click.',
+      'The whole file had to stay under 150 KB. The Novartis logo and the “Patient portrayal” label had to stay on screen the whole time.',
+    ],
+    research: [
+      'The storyboard has three scenes of about five seconds each: waiting for the next flare, waiting for the other shoe to drop, then a way to act.',
+      'It called for video. The final banner uses three still photos that fade into each other, and the file came in at 52 KB.',
+    ],
+    processHeading: 'Make the sentence wait.',
+    process: [
+      'The first line stops halfway, and the second scene finishes it. The words rise in one at a time, so you wait for the ending.',
+      'The red edge beside the photo sways slowly the whole time. It keeps the banner moving while you read.',
+    ],
+    solutionHeading: 'The button comes last.',
+    solution: [
+      'The last scene builds word by word. Then the button pops in, once there’s a reason to click, and the banner holds there.',
+      'I built it in Google Web Designer and handed over a zip ready to upload to Display & Video 360, with notes on what was still open.',
+    ],
+    solutionVideo: { src: '/itp-banner.mp4', poster: 'itp-banner-poster', label: 'The finished banner, 15 seconds, no sound' },
+  },
+  {
     slug: 'gl-hcp-ectrims-booth',
     protected: true,
     title: 'GL HCP ECTRIMS Booth',

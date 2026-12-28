@@ -4401,3 +4401,39 @@
 .portfolio-shell[data-theme="light"] .project-mockup-tablet {
   box-shadow: 0 2cqw 5cqw rgb(25 24 23 / 0.3);
 }
+
+.case-study-video {
+  grid-column: 2;
+  margin: 0;
+}
+
+.case-study-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-study-video figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.case-study-video button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .case-study-video {
+    grid-column: auto;
+  }
+}

@@ -6,6 +6,7 @@ import sftHero from "../assets/secure_file_transfer/hero.jpeg";
 import lillyBoothHero from "../assets/lilly_booth/lilly.webp";
 import imaavyCaregiverHero from "../assets/imaavy caregiver/2_02_1.1 Landing.png";
 import tremfyaHero from "../assets/tremfya/early-diagnosis-desktop.webp";
+import itpBannerFrames from "../assets/itp/banner-frames.webp";
 import icotydeDesktopThumb from "../assets/thumbnails/icotyde-desktop.webp";
 import imaavyDesktopThumb from "../assets/thumbnails/imaavy-desktop.webp";
 import imaavyMobileThumb from "../assets/thumbnails/imaavy-mobile.webp";
@@ -31,6 +32,7 @@ export const heroImages = {
   "lilly-booth-hero": lillyBoothHero,
   "imaavy-caregiver-hero": imaavyCaregiverHero,
   "tremfya-hero": tremfyaHero,
+  "itp-banner-frames": itpBannerFrames,
   "melody-discover": melodyDiscoverThumb,
 };
 
