@@ -85,6 +85,16 @@ import tremfyaEarlyDiagnosisMobile from "../assets/tremfya/early-diagnosis-mobil
 import tremfyaMenuOpenMobile from "../assets/tremfya/menu-open-mobile.webp";
 import tremfyaAxialInvolvementMobile from "../assets/tremfya/axial-involvement-mobile.webp";
 import itpBannerPoster from "../assets/itp/banner-poster.webp";
+import flarecastCompareBefore from "../assets/Flarecast-live-site/flarecast/compare-before.webp";
+import flarecastCompareAfter from "../assets/Flarecast-live-site/flarecast/compare-after.webp";
+import flarecastStepMap from "../assets/Flarecast-live-site/flarecast/step-map.webp";
+import flarecastStepResults from "../assets/Flarecast-live-site/flarecast/step-results.webp";
+import flarecastSummitLakeDesktop from "../assets/Flarecast-live-site/flarecast/summit-lake-desktop.webp";
+import flarecastSoldierDesktop from "../assets/Flarecast-live-site/flarecast/soldier-desktop.webp";
+import flarecastGordonDesktop from "../assets/Flarecast-live-site/flarecast/gordon-desktop.webp";
+import flarecastSummitLakeMobile from "../assets/Flarecast-live-site/flarecast/summit-lake-mobile.webp";
+import flarecastSoldierMobile from "../assets/Flarecast-live-site/flarecast/soldier-mobile.webp";
+import flarecastGordonMobile from "../assets/Flarecast-live-site/flarecast/gordon-mobile.webp";
 import aarOldSiteDesktop from "../assets/aar/old-site/old-site-desktop.webp";
 import aarOldSiteMobile from "../assets/aar/old-site/old-site-mobile.webp";
 import aarSiteAudit from "../assets/aar/research/site-audit.webp";
@@ -206,6 +216,16 @@ const caseStudyImages = {
   "tremfya-menu-open-mobile": tremfyaMenuOpenMobile,
   "tremfya-axial-involvement-mobile": tremfyaAxialInvolvementMobile,
   "itp-banner-poster": itpBannerPoster,
+  "flarecast-compare-before": flarecastCompareBefore,
+  "flarecast-compare-after": flarecastCompareAfter,
+  "flarecast-step-map": flarecastStepMap,
+  "flarecast-step-results": flarecastStepResults,
+  "flarecast-summit-lake-desktop": flarecastSummitLakeDesktop,
+  "flarecast-soldier-desktop": flarecastSoldierDesktop,
+  "flarecast-gordon-desktop": flarecastGordonDesktop,
+  "flarecast-summit-lake-mobile": flarecastSummitLakeMobile,
+  "flarecast-soldier-mobile": flarecastSoldierMobile,
+  "flarecast-gordon-mobile": flarecastGordonMobile,
   "aar-old-site-desktop": aarOldSiteDesktop,
   "aar-old-site-mobile": aarOldSiteMobile,
   "aar-site-audit": aarSiteAudit,
@@ -238,6 +258,7 @@ const PRODUCT_TYPES = {
   "GRAPHIC DESIGN": "Graphic design",
   "SAAS PLATFORM": "SaaS platform",
   "DISPLAY AD": "Animated banner",
+  "DATA TOOL": "Interactive data tool",
 };
 
 function getProductType(category) {

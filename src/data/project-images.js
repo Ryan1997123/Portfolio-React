@@ -7,6 +7,8 @@ import lillyBoothHero from "../assets/lilly_booth/lilly.webp";
 import imaavyCaregiverHero from "../assets/imaavy caregiver/2_02_1.1 Landing.png";
 import tremfyaHero from "../assets/tremfya/early-diagnosis-desktop.webp";
 import itpBannerFrames from "../assets/itp/banner-frames.webp";
+import flarecastDesktopThumb from "../assets/Flarecast-live-site/flarecast/thumb-desktop.webp";
+import flarecastMobileThumb from "../assets/Flarecast-live-site/flarecast/thumb-mobile.webp";
 import icotydeDesktopThumb from "../assets/thumbnails/icotyde-desktop.webp";
 import imaavyDesktopThumb from "../assets/thumbnails/imaavy-desktop.webp";
 import imaavyMobileThumb from "../assets/thumbnails/imaavy-mobile.webp";
@@ -33,6 +35,7 @@ export const heroImages = {
   "imaavy-caregiver-hero": imaavyCaregiverHero,
   "tremfya-hero": tremfyaHero,
   "itp-banner-frames": itpBannerFrames,
+  "flarecast-hero": flarecastDesktopThumb,
   "melody-discover": melodyDiscoverThumb,
 };
 
@@ -41,6 +44,8 @@ export const thumbnailImages = {
   "aar-mobile": aarMobileThumb,
   "tremfya-desktop": tremfyaDesktopThumb,
   "tremfya-mobile": tremfyaMobileThumb,
+  "flarecast-desktop": flarecastDesktopThumb,
+  "flarecast-mobile": flarecastMobileThumb,
   "icotyde-desktop": icotydeDesktopThumb,
   "imaavy-desktop": imaavyDesktopThumb,
   "imaavy-mobile": imaavyMobileThumb,
