@@ -5,6 +5,7 @@ import icotydeOverview from "../assets/icotyde-overview.webp";
 import sftHero from "../assets/secure_file_transfer/hero.jpeg";
 import lillyBoothHero from "../assets/lilly_booth/lilly.webp";
 import imaavyCaregiverHero from "../assets/imaavy caregiver/2_02_1.1 Landing.png";
+import tremfyaHero from "../assets/tremfya/early-diagnosis-desktop.webp";
 import icotydeDesktopThumb from "../assets/thumbnails/icotyde-desktop.webp";
 import imaavyDesktopThumb from "../assets/thumbnails/imaavy-desktop.webp";
 import imaavyMobileThumb from "../assets/thumbnails/imaavy-mobile.webp";
@@ -18,6 +19,8 @@ import melodyDropThumb from "../assets/melody/drop-pick-a-song.png";
 import melodyAvatarThumb from "../assets/melody/avatar-editor.png";
 import aarDesktopThumb from "../assets/aar/src/assets/aar/thumb-desktop.webp";
 import aarMobileThumb from "../assets/aar/src/assets/aar/thumb-mobile.webp";
+import tremfyaDesktopThumb from "../assets/tremfya/thumb-desktop.webp";
+import tremfyaMobileThumb from "../assets/tremfya/early-diagnosis-mobile.webp";
 
 export const heroImages = {
   "gaming-gear-highfidelity": gamingGearHighFidelity,
@@ -27,12 +30,15 @@ export const heroImages = {
   "sft-hero": sftHero,
   "lilly-booth-hero": lillyBoothHero,
   "imaavy-caregiver-hero": imaavyCaregiverHero,
+  "tremfya-hero": tremfyaHero,
   "melody-discover": melodyDiscoverThumb,
 };
 
 export const thumbnailImages = {
   "aar-desktop": aarDesktopThumb,
   "aar-mobile": aarMobileThumb,
+  "tremfya-desktop": tremfyaDesktopThumb,
+  "tremfya-mobile": tremfyaMobileThumb,
   "icotyde-desktop": icotydeDesktopThumb,
   "imaavy-desktop": imaavyDesktopThumb,
   "imaavy-mobile": imaavyMobileThumb,

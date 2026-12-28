@@ -78,6 +78,12 @@ import imaavyMobileGetStarted from "../assets/imaavy caregiver/3_12_2.11 Get Sta
 import imaavyMobileResources from "../assets/imaavy caregiver/3_14_2.13 Resources.png";
 import imaavyMobileLookup from "../assets/imaavy caregiver/3_18_2.19 Lookup.png";
 import imaavyMobileLookupMap from "../assets/imaavy caregiver/3_18_2.19 Lookup-1.png";
+import tremfyaEarlyDiagnosisDesktop from "../assets/tremfya/early-diagnosis-desktop.webp";
+import tremfyaStructuralDamageDesktop from "../assets/tremfya/structural-damage-desktop.webp";
+import tremfyaAxialInvolvementDesktop from "../assets/tremfya/axial-involvement-desktop.webp";
+import tremfyaEarlyDiagnosisMobile from "../assets/tremfya/early-diagnosis-mobile.webp";
+import tremfyaMenuOpenMobile from "../assets/tremfya/menu-open-mobile.webp";
+import tremfyaAxialInvolvementMobile from "../assets/tremfya/axial-involvement-mobile.webp";
 import aarOldSiteDesktop from "../assets/aar/old-site/old-site-desktop.webp";
 import aarOldSiteMobile from "../assets/aar/old-site/old-site-mobile.webp";
 import aarSiteAudit from "../assets/aar/research/site-audit.webp";
@@ -192,6 +198,12 @@ const caseStudyImages = {
   "imaavy-caregiver-mobile-resources": imaavyMobileResources,
   "imaavy-caregiver-mobile-lookup": imaavyMobileLookup,
   "imaavy-caregiver-mobile-lookup-map": imaavyMobileLookupMap,
+  "tremfya-early-diagnosis-desktop": tremfyaEarlyDiagnosisDesktop,
+  "tremfya-structural-damage-desktop": tremfyaStructuralDamageDesktop,
+  "tremfya-axial-involvement-desktop": tremfyaAxialInvolvementDesktop,
+  "tremfya-early-diagnosis-mobile": tremfyaEarlyDiagnosisMobile,
+  "tremfya-menu-open-mobile": tremfyaMenuOpenMobile,
+  "tremfya-axial-involvement-mobile": tremfyaAxialInvolvementMobile,
   "aar-old-site-desktop": aarOldSiteDesktop,
   "aar-old-site-mobile": aarOldSiteMobile,
   "aar-site-audit": aarSiteAudit,
@@ -563,7 +575,7 @@ export function CaseStudyPage() {
                 delay: prefersReducedMotion ? 0 : 0.28,
               }}
             />
-            {!project.figmaEmbedAtEnd && (project.figmaEmbed ? (
+            {!project.figmaEmbedAtEnd && (project.figmaEmbed || project.solutionImage) && (project.figmaEmbed ? (
               <FigmaEmbed
                 src={project.figmaEmbed}
                 title={`${project.title} final design in Figma`}
