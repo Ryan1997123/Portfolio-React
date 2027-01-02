@@ -1,14 +1,47 @@
 import { animate, motion, useMotionValue, useSpring } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./project-cursor.css";
 
 const TEXT = "Read case study";
-const SPEED = 70; // How fast the text scrolls, in pixels per second.
-const COPIES = 3; // Enough repeats to fill the label with no gap.
+const TEXT_SPEED = 45; // Pixels per second, moving left.
+const ARROW_SPEED = 30; // Pixels per second, moving right.
+const COPIES = 8; // Enough repeats to fill the circle with no gap.
 const FOLLOW = { stiffness: 1100, damping: 62, mass: 0.6 };
 
+// Arrow colors. They match each project, and stay bright enough to see on black.
+const arrowColors = {
+  icotyde: "#dccff6",
+  "aar-construction": "#ffcc00",
+  "tremfya-unmet-need": "#ff9cb3",
+  "infusion-locator": "#4db8ee",
+  "secure-file-transfer": "#ffb58a",
+  melody: "#a0a7ff",
+  "gaming-gear": "#7de8cd",
+  flarecast: "#f4a9c8",
+  qutenza: "#cf8be0",
+  "care-pathway-touchscreen": "#ff7a66",
+};
+
+function Row({ x, children }) {
+  return (
+    <div className="project-cursor-row">
+      <motion.div className="project-cursor-track" style={{ x }}>
+        {Array.from({ length: COPIES }, (_, index) => <span key={index}>{children}</span>)}
+      </motion.div>
+    </div>
+  );
+}
+
+function Arrow() {
+  return (
+    <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 12h16M13 5l7 7-7 7" />
+    </svg>
+  );
+}
+
 /**
- * Swaps the mouse cursor for a label with scrolling text while it's over a project image.
+ * Swaps the mouse cursor for a circle of scrolling text and arrows over a project image.
  * Mouse only. Touch, keyboard and reduced motion keep the normal behavior.
  */
 export function ProjectCursor() {
@@ -16,10 +49,11 @@ export function ProjectCursor() {
   const pointerY = useMotionValue(0);
   const x = useSpring(pointerX, FOLLOW);
   const y = useSpring(pointerY, FOLLOW);
-  const scale = useMotionValue(0.5);
-  const opacity = useMotionValue(0);
-  const tickerX = useMotionValue(0);
-  const copyRef = useRef(null);
+  const scale = useMotionValue(0);
+  const textX = useMotionValue(0);
+  const arrowX = useMotionValue(0);
+  const circleRef = useRef(null);
+  const [slug, setSlug] = useState(null);
 
   useEffect(() => {
     const allowed = window.matchMedia(
@@ -27,30 +61,34 @@ export function ProjectCursor() {
     );
     const mouse = { x: -1, y: -1 };
     let current = null;
-    let controls = [];
-    let ticker;
+    let sizing;
+    let tickers = [];
 
-    const startTicker = () => {
-      const width = copyRef.current.offsetWidth;
-      ticker?.stop();
-      tickerX.set(0);
-      ticker = animate(tickerX, -width, { duration: width / SPEED, ease: "linear", repeat: Infinity });
+    const stopTickers = () => tickers.forEach((ticker) => ticker.stop());
+
+    // Moving each row by exactly one copy makes the loop seamless.
+    const startTickers = () => {
+      stopTickers();
+      const [text, arrow] = [...circleRef.current.querySelectorAll(".project-cursor-track")]
+        .slice(0, 2)
+        .map((track) => track.firstElementChild.offsetWidth);
+      const loop = { ease: "linear", repeat: Infinity };
+      tickers = [
+        animate(textX, [0, -text], { ...loop, duration: text / TEXT_SPEED }),
+        animate(arrowX, [-arrow, 0], { ...loop, duration: arrow / ARROW_SPEED }),
+      ];
     };
 
     const leave = (instant = false) => {
       if (!current) return;
       current.classList.remove("has-project-cursor");
       current = null;
-      controls.forEach((control) => control.stop());
+      sizing?.stop();
       if (instant) {
-        ticker?.stop();
-        opacity.set(0);
-        scale.set(0.5);
+        stopTickers();
+        scale.set(0);
       } else {
-        controls = [
-          animate(opacity, 0, { duration: 0.12, onComplete: () => ticker?.stop() }),
-          animate(scale, 0.5, { duration: 0.16, ease: "easeIn" }),
-        ];
+        sizing = animate(scale, 0, { duration: 0.18, ease: "easeIn", onComplete: stopTickers });
       }
     };
 
@@ -66,19 +104,17 @@ export function ProjectCursor() {
       pointerY.set(mouse.y);
       if (image === current) return;
       if (!current) {
-        startTicker();
-        // Start at the mouse, not at the last place the label was.
+        startTickers();
+        // Start at the mouse, not at the last place the circle was.
         [pointerX, x].forEach((value) => value.jump(mouse.x));
         [pointerY, y].forEach((value) => value.jump(mouse.y));
       }
       current?.classList.remove("has-project-cursor");
       current = image;
       current.classList.add("has-project-cursor");
-      controls.forEach((control) => control.stop());
-      controls = [
-        animate(opacity, 1, { duration: 0.12 }),
-        animate(scale, 1, { type: "spring", stiffness: 480, damping: 26 }),
-      ];
+      setSlug(image.closest("a").pathname.split("/").filter(Boolean).pop());
+      sizing?.stop();
+      sizing = animate(scale, 1, { type: "spring", stiffness: 380, damping: 26 });
     };
 
     const onMove = (event) => {
@@ -111,16 +147,20 @@ export function ProjectCursor() {
       document.documentElement.removeEventListener("pointerleave", onLeaveWindow);
       leave(true);
     };
-  }, [opacity, pointerX, pointerY, scale, tickerX, x, y]);
+  }, [arrowX, pointerX, pointerY, scale, textX, x, y]);
 
   return (
     <motion.div className="project-cursor" style={{ x, y }} aria-hidden="true">
-      <motion.div className="project-cursor-label" style={{ x: "-50%", y: "-50%", scale, opacity }}>
-        <motion.div className="project-cursor-track" style={{ x: tickerX }}>
-          {Array.from({ length: COPIES }, (_, index) => (
-            <span key={index} ref={index === 0 ? copyRef : undefined}>{TEXT}</span>
-          ))}
-        </motion.div>
+      <motion.div
+        ref={circleRef}
+        className="project-cursor-circle"
+        style={{ x: "-50%", y: "-50%", scale, "--arrow-color": arrowColors[slug] ?? "#ffffff" }}
+      >
+        <Row x={textX}>{TEXT}</Row>
+        <Row x={arrowX}><Arrow /></Row>
+        <Row x={textX}>{TEXT}</Row>
+        <Row x={arrowX}><Arrow /></Row>
+        <Row x={textX}>{TEXT}</Row>
       </motion.div>
     </motion.div>
   );

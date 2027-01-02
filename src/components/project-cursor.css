@@ -8,39 +8,62 @@
   pointer-events: none;
 }
 
-.project-cursor-label {
+.project-cursor-circle {
   position: absolute;
+  display: flex;
   overflow: hidden;
-  width: 184px;
-  border-radius: 24px;
+  width: 156px;
+  height: 156px;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 50%;
   background: var(--ink);
   color: #fff;
+}
+
+.project-cursor-row {
+  height: 28px;
+  flex: none;
+}
+
+/* The top and bottom rows start at a different point, so the text doesn't line up. */
+.project-cursor-row:first-child,
+.project-cursor-row:last-child {
+  margin-left: -74px;
+}
+
+.project-cursor-row:nth-child(even) {
+  color: var(--arrow-color);
 }
 
 .project-cursor-track {
   display: flex;
   width: max-content;
+  height: 100%;
 }
 
-.project-cursor-track span {
+.project-cursor-track > span {
   display: flex;
   flex: none;
   align-items: center;
-  gap: 16px;
-  padding: 11px 0 11px 16px;
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
   white-space: nowrap;
 }
 
-/* The dot between repeats. */
-.project-cursor-track span::after {
-  content: "";
-  width: 6px;
-  height: 6px;
+/* The dot between repeats of the text. */
+.project-cursor-row:nth-child(odd) .project-cursor-track > span::after {
+  width: 5px;
+  height: 5px;
+  margin: 0 11px;
   border-radius: 50%;
   background: currentColor;
+  content: "";
+}
+
+.project-cursor-row:nth-child(even) .project-cursor-track > span {
+  padding-right: 13px;
 }
 
 .has-project-cursor,
