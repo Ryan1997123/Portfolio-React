@@ -2,21 +2,17 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { lazy, Suspense, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { AboutPage, ContactPage, HomePage, ResumePage, WorkPage } from './pages/redesign-pages'
+import { NotFoundPage } from './pages/redesign-pages'
 import { Analytics } from '@vercel/analytics/react'
 
 const LazyCaseStudyPage = lazy(() =>
-  import('./pages/case-study-page').then(({ CaseStudyPage }) => ({
-    default: CaseStudyPage,
+  import('./pages/project-case-study-page').then(({ ProjectCaseStudyPage }) => ({
+    default: ProjectCaseStudyPage,
   })),
 )
 const LazyPhotographyPage = lazy(() =>
   import('./pages/photography-page').then(({ PhotographyPage }) => ({
     default: PhotographyPage,
-  })),
-)
-const LazyAboutPage = lazy(() =>
-  import('./pages/redesign-pages').then(({ AboutPage }) => ({
-    default: AboutPage,
   })),
 )
 function ScrollToTop() {
@@ -30,7 +26,7 @@ function ScrollToTop() {
 }
 
 export function AppRoutes({
-  AboutPageComponent = LazyAboutPage,
+  AboutPageComponent = AboutPage,
   CaseStudyPageComponent = LazyCaseStudyPage,
   PhotographyPageComponent = LazyPhotographyPage,
 }) {
@@ -66,7 +62,7 @@ export function AppRoutes({
           }
         />
         <Route path="/contact" element={<ContactPage />} />
-        <Route path="*" element={<HomePage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>
   )

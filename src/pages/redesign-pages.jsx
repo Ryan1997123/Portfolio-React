@@ -392,3 +392,14 @@ export function ContactPage() {
     </SiteShell>
   );
 }
+
+export function NotFoundPage() {
+  return (
+    <SiteShell>
+      <div className="page-container not-found-page">
+        <h1>Page not found</h1>
+        <Link className="text-link" to="/work">Work</Link>
+      </div>
+    </SiteShell>
+  );
+}
