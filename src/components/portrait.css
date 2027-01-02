@@ -1,0 +1,46 @@
+.portrait {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--page);
+  transition: background 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait:hover {
+  background: #a0a7ff;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.portrait .portrait-color {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait:hover .portrait-color {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .portrait .portrait-color {
+    transition-duration: 1s;
+    transition-delay: 0.5s;
+  }
+
+  .portrait.is-in-view .portrait-color {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait,
+  .portrait .portrait-color {
+    transition: none;
+  }
+}

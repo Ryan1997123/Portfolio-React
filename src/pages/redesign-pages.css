@@ -383,9 +383,6 @@
 
 .about-portrait {
   width: 100%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  object-fit: cover;
 }
 
 .about-intro-copy {
@@ -587,9 +584,6 @@
 
 .contact-portrait {
   width: 100%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  object-fit: cover;
 }
 
 .contact-cards {
@@ -875,7 +869,7 @@
 
   .contact-email {
     margin-top: 32px;
-    font-size: 25px;
+    font-size: clamp(17px, 5.9vw, 25px);
   }
 
   .contact-cards {

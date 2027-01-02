@@ -3,6 +3,7 @@ import contact from "../data/site/contact.json";
 import pages from "../data/site/pages.json";
 import { SiteShell } from "../components/site-shell";
 import { CountUp, ImageReveal, Reveal, RiseTitle } from "../components/motion";
+import { Portrait } from "../components/portrait";
 import "./redesign-pages.css";
 
 const imagePath = (src) => `/${src.replace(/^\/+/, "")}`;
@@ -210,7 +211,7 @@ export function AboutPage() {
         </header>
 
         <section className="about-intro-grid">
-          <ContentImage image={about.portrait} className="about-portrait" />
+          <Portrait alt={about.portrait.alt} className="about-portrait" />
           <div className="about-intro-copy">
             {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
@@ -353,7 +354,7 @@ export function ContactPage() {
             <p className="page-intro-copy">{page.intro}</p>
             <a className="contact-email" href={`mailto:${page.email}`}>{page.email}</a>
           </div>
-          <ContentImage image={page.portrait} className="contact-portrait" />
+          <Portrait alt={page.portrait.alt} className="contact-portrait" />
         </section>
 
         <section className="contact-cards" aria-label="Ways to connect">
