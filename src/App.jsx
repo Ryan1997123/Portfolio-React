@@ -1,8 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { lazy, Suspense, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { HomePage } from './pages/home-page'
-import { ContactPage, WorkPage } from './pages/simple-pages'
+import { AboutPage, ContactPage, HomePage, ResumePage, WorkPage } from './pages/redesign-pages'
 import { Analytics } from '@vercel/analytics/react'
 
 const LazyCaseStudyPage = lazy(() =>
@@ -16,7 +15,7 @@ const LazyPhotographyPage = lazy(() =>
   })),
 )
 const LazyAboutPage = lazy(() =>
-  import('./pages/about-page').then(({ AboutPage }) => ({
+  import('./pages/redesign-pages').then(({ AboutPage }) => ({
     default: AboutPage,
   })),
 )
@@ -49,6 +48,7 @@ export function AppRoutes({
           }
         />
         <Route path="/work" element={<WorkPage />} />
+        <Route path="/resume" element={<ResumePage />} />
         <Route
           path="/work/:slug"
           element={
