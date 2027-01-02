@@ -54,8 +54,8 @@ function renderSeoHead(metadata) {
     <meta property="og:image" content="${escapeHtml(metadata.image)}" />
     <meta property="og:image:secure_url" content="${escapeHtml(metadata.image)}" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1584" />
-    <meta property="og:image:height" content="396" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${escapeHtml(metadata.imageAlt)}" />
     <meta property="og:site_name" content="Ryan Monaghan Portfolio" />
     <meta property="og:locale" content="en_US" />

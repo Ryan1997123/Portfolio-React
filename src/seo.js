@@ -12,27 +12,27 @@ export const SOCIAL_IMAGE_URL = `${SITE_URL}/ryan-monaghan-social-preview.png`;
 
 const staticPages = {
   "/": {
-    title: pages.home.title.join(" "),
+    title: "Ryan Monaghan, product designer in New York",
     description: pages.home.intro,
   },
   "/about": {
-    title: pages.about.title.join(" "),
+    title: "About | Ryan Monaghan",
     description: pages.about.paragraphs.join(" "),
   },
   "/work": {
-    title: pages.work.title,
+    title: "Work | Ryan Monaghan",
     description: pages.work.intro,
   },
   "/photography": {
-    title: "Photographs by Ryan",
+    title: "Photography | Ryan Monaghan",
     description: "Photos I have taken along the way, from places I have visited to details I did not want to forget.",
   },
   "/resume": {
-    title: pages.resume.title,
+    title: "Resume | Ryan Monaghan",
     description: pages.resume.intro,
   },
   "/contact": {
-    title: contact.title,
+    title: "Contact | Ryan Monaghan",
     description: contact.intro,
   },
 };
@@ -67,11 +67,11 @@ export function getPageMetadata(value) {
 
   const page = project
     ? {
-        title: project.title,
+        title: `${project.kicker} | Ryan Monaghan`,
         description: projectDescription,
       }
     : staticPage || {
-        title: "Page not found",
+        title: "Page not found | Ryan Monaghan",
         description: "",
       };
 
@@ -80,7 +80,7 @@ export function getPageMetadata(value) {
     pathname,
     canonical: `${SITE_URL}${pathname === "/" ? "/" : pathname}`,
     image: SOCIAL_IMAGE_URL,
-    imageAlt: "Ryan Monaghan, product designer and front-end developer",
+    imageAlt: "Ryan Monaghan. I design products, and I can build them too.",
     ogType: project ? "article" : "website",
     project,
     robots: isIndexable

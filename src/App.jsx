@@ -6,6 +6,7 @@ import { NotFoundPage } from './pages/redesign-pages'
 import { ProjectCaseStudyPage } from './pages/project-case-study-page'
 import { ProjectCursor } from './components/project-cursor'
 import { SmoothScroll } from './components/smooth-scroll'
+import { getPageMetadata } from './seo'
 import { Analytics } from '@vercel/analytics/react'
 
 const LazyPhotographyPage = lazy(() =>
@@ -19,6 +20,11 @@ function ScrollToTop() {
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [pathname, search])
+
+  // Keeps the browser tab title right when someone moves between pages.
+  useEffect(() => {
+    document.title = getPageMetadata(pathname).title
+  }, [pathname])
 
   return null
 }
