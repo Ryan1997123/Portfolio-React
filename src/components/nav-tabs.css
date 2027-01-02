@@ -1,0 +1,66 @@
+.nav-tabs {
+  isolation: isolate;
+  display: flex;
+  gap: 4px;
+  /* Lines the last label up with the edge of the page. */
+  margin-right: -18px;
+}
+
+.nav-tabs .nav-tab {
+  position: relative;
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 18px;
+}
+
+.nav-tab-pill {
+  position: absolute;
+  inset: 0;
+}
+
+.nav-tab-pill.is-current {
+  background: var(--nav-ink);
+}
+
+/* On a white nav every tab has its own color. On a project color it's a soft tint. */
+.nav-tab-pill.is-hover {
+  background: var(--tab-color);
+}
+
+.nav-tabs.is-colored .nav-tab-pill.is-hover {
+  background: color-mix(in srgb, var(--nav-ink) 16%, transparent);
+}
+
+/* Above both pills, so a sliding pill never covers a label. */
+.nav-tab-label {
+  position: relative;
+  z-index: 1;
+  transition: color 0.2s;
+}
+
+.nav-tab.is-active .nav-tab-label {
+  color: var(--nav-color);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-tab-label {
+    transition: color 0.2s, transform 0.2s;
+  }
+
+  .nav-tab:active .nav-tab-label {
+    transform: scale(0.94);
+  }
+}
+
+@media (max-width: 680px) {
+  .nav-tabs {
+    flex-direction: column;
+    margin-inline: -14px;
+  }
+
+  .nav-tabs .nav-tab {
+    min-height: 48px;
+    padding: 0 14px;
+  }
+}

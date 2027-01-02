@@ -1,9 +1,8 @@
 import { List, X } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
-import { EASE } from "./motion";
+import { Link, useLocation } from "react-router-dom";
 import contact from "../data/site/contact.json";
+import { NavTabs } from "./nav-tabs";
 import "./site-shell.css";
 
 const navigation = [
@@ -41,7 +40,6 @@ export function SiteShell({ children, showFooter = true }) {
   const [navColor, setNavColor] = useState("#ffffff");
   const menuButtonRef = useRef(null);
   const location = useLocation();
-  const reduced = useReducedMotion();
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -148,27 +146,11 @@ export function SiteShell({ children, showFooter = true }) {
             className={`site-navigation${menuOpen ? " is-open" : ""}`}
             aria-label="Main navigation"
           >
-            {navigation.map(({ href, label }) => (
-              <NavLink
-                key={href}
-                to={href}
-                className={({ isActive }) => `site-navigation-link${isActive ? " is-active" : ""}`}
-                onClick={() => setMenuOpen(false)}
-              >
-                {({ isActive }) => (
-                  <>
-                    {label}
-                    {isActive && (
-                      <motion.span
-                        className="site-navigation-line"
-                        layoutId={reduced ? undefined : "site-navigation-line"}
-                        transition={{ duration: 0.35, ease: EASE }}
-                      />
-                    )}
-                  </>
-                )}
-              </NavLink>
-            ))}
+            <NavTabs
+              items={navigation}
+              colored={navColor !== "#ffffff"}
+              onNavigate={() => setMenuOpen(false)}
+            />
           </nav>
         </div>
       </header>
