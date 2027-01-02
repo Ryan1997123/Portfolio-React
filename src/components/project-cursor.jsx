@@ -1,14 +1,15 @@
-import { animate, motion, useMotionValue, useSpring } from "motion/react";
+import { animate, motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import "./project-cursor.css";
 
-const TEXT = "Read case study";
-const TEXT_SPEED = 45; // Pixels per second, moving left.
-const ARROW_SPEED = 30; // Pixels per second, moving right.
-const COPIES = 8; // Enough repeats to fill the circle with no gap.
-const FOLLOW = { stiffness: 1100, damping: 62, mass: 0.6 };
+const TEXT = "Read case study · Read case study ·
+0";
+const SPIN = 14;
+const DRIFT = 0.1;
+const SIZE = { min: 132, max: 176 };
+const TRAIL = { stiffness: 320, damping: 26, mass: 0.6 };
+const FLOAT = { stiffness: 90, damping: 14, mass: 0.8 };
 
-// Arrow colors. They match each project, and stay bright enough to see on black.
 const arrowColors = {
   icotyde: "#dccff6",
   "aar-construction": "#ffcc00",
@@ -22,37 +23,42 @@ const arrowColors = {
   "care-pathway-touchscreen": "#ff7a66",
 };
 
-function Row({ x, children }) {
-  return (
-    <div className="project-cursor-row">
-      <motion.div className="project-cursor-track" style={{ x }}>
-        {Array.from({ length: COPIES }, (_, index) => <span key={index}>{children}</span>)}
-      </motion.div>
-    </div>
-  );
-}
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-function Arrow() {
-  return (
-    <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 12h16M13 5l7 7-7 7" />
-    </svg>
-  );
+function visibleArea(image) {
+  const box = image.getBoundingClientRect();
+  const nextCard = image.closest(".project-stack.is-stacked .project-stack-card")?.nextElementSibling;
+  const top = Math.max(0, box.top);
+  const bottom = Math.min(window.innerHeight, box.bottom, nextCard?.getBoundingClientRect().top ?? Infinity);
+  return { x: box.left + box.width / 2, y: (top + bottom) / 2, height: bottom - top, full: box.height };
 }
 
 /**
- * Swaps the mouse cursor for a circle of scrolling text and arrows over a project image.
- * Mouse only. Touch, keyboard and reduced motion keep the normal behavior.
+ * Over a project image, the mouse becomes a dot with a circle trailing behind it, and a
+ * round button with turning text floats in the middle. The button fills with the project
+ * color when the mouse reaches it. Mouse only. Touch, keyboard and reduced motion keep
+ * the normal behavior.
  */
 export function ProjectCursor() {
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const x = useSpring(pointerX, FOLLOW);
-  const y = useSpring(pointerY, FOLLOW);
-  const scale = useMotionValue(0);
-  const textX = useMotionValue(0);
-  const arrowX = useMotionValue(0);
-  const circleRef = useRef(null);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const trailX = useSpring(mouseX, TRAIL);
+  const trailY = useSpring(mouseY, TRAIL);
+  const mouseScale = useMotionValue(0);
+
+  const centerX = useMotionValue(0);
+  const centerY = useMotionValue(0);
+  const awayX = useMotionValue(0);
+  const awayY = useMotionValue(0);
+  const driftX = useSpring(awayX, FLOAT);
+  const driftY = useSpring(awayY, FLOAT);
+  const buttonX = useTransform(() => centerX.get() + driftX.get());
+  const buttonY = useTransform(() => centerY.get() + driftY.get());
+  const buttonSize = useMotionValue(SIZE.max);
+  const buttonScale = useMotionValue(0);
+  const spin = useMotionValue(0);
+
+  const buttonRef = useRef(null);
   const [slug, setSlug] = useState(null);
 
   useEffect(() => {
@@ -61,34 +67,56 @@ export function ProjectCursor() {
     );
     const mouse = { x: -1, y: -1 };
     let current = null;
-    let sizing;
-    let tickers = [];
+    let buttonShown = false;
+    let filled = false;
+    let spinning;
+    let mouseSizing;
+    let buttonSizing;
 
-    const stopTickers = () => tickers.forEach((ticker) => ticker.stop());
+    const sizeMouse = (to) => {
+      mouseSizing?.stop();
+      mouseSizing = animate(mouseScale, to, { duration: 0.2, ease: "easeOut" });
+    };
 
-    // Moving each row by exactly one copy makes the loop seamless.
-    const startTickers = () => {
-      stopTickers();
-      const [text, arrow] = [...circleRef.current.querySelectorAll(".project-cursor-track")]
-        .slice(0, 2)
-        .map((track) => track.firstElementChild.offsetWidth);
-      const loop = { ease: "linear", repeat: Infinity };
-      tickers = [
-        animate(textX, [0, -text], { ...loop, duration: text / TEXT_SPEED }),
-        animate(arrowX, [-arrow, 0], { ...loop, duration: arrow / ARROW_SPEED }),
-      ];
+    const fillButton = (fill) => {
+      if (fill === filled) return;
+      filled = fill;
+      buttonRef.current?.classList.toggle("is-filled", fill);
+      sizeMouse(fill || !current ? 0 : 1);
+    };
+
+    const showButton = (show) => {
+      if (show === buttonShown) return;
+      buttonShown = show;
+      buttonSizing?.stop();
+      if (show) {
+        spinning?.stop();
+        spinning = animate(spin, [spin.get() % 360, (spin.get() % 360) + 360], {
+          duration: SPIN,
+          ease: "linear",
+          repeat: Infinity,
+        });
+        buttonSizing = animate(buttonScale, 1, { type: "spring", stiffness: 260, damping: 20 });
+      } else {
+        buttonSizing = animate(buttonScale, 0, {
+          duration: 0.18,
+          ease: "easeIn",
+          onComplete: () => spinning?.stop(),
+        });
+      }
     };
 
     const leave = (instant = false) => {
       if (!current) return;
       current.classList.remove("has-project-cursor");
       current = null;
-      sizing?.stop();
+      showButton(false);
+      fillButton(false);
+      sizeMouse(0);
       if (instant) {
-        stopTickers();
-        scale.set(0);
-      } else {
-        sizing = animate(scale, 0, { duration: 0.18, ease: "easeIn", onComplete: stopTickers });
+        [mouseSizing, buttonSizing, spinning].forEach((animation) => animation?.stop());
+        mouseScale.set(0);
+        buttonScale.set(0);
       }
     };
 
@@ -100,21 +128,37 @@ export function ProjectCursor() {
         leave();
         return;
       }
-      pointerX.set(mouse.x);
-      pointerY.set(mouse.y);
-      if (image === current) return;
-      if (!current) {
-        startTickers();
-        // Start at the mouse, not at the last place the circle was.
-        [pointerX, x].forEach((value) => value.jump(mouse.x));
-        [pointerY, y].forEach((value) => value.jump(mouse.y));
+
+      mouseX.set(mouse.x);
+      mouseY.set(mouse.y);
+      const area = visibleArea(image);
+      const size = clamp(area.full * 0.4, SIZE.min, SIZE.max);
+      centerX.set(area.x);
+      centerY.set(area.y);
+      awayX.set((area.x - mouse.x) * DRIFT);
+      awayY.set((area.y - mouse.y) * DRIFT);
+
+      if (image !== current) {
+        if (!current) {
+          trailX.jump(mouse.x);
+          trailY.jump(mouse.y);
+          sizeMouse(1);
+        }
+        current?.classList.remove("has-project-cursor");
+        current = image;
+        current.classList.add("has-project-cursor");
+        setSlug(image.closest("a").pathname.split("/").filter(Boolean).pop());
+        buttonSizing?.stop();
+        buttonShown = false;
+        buttonScale.set(0);
+        driftX.jump(awayX.get());
+        driftY.jump(awayY.get());
+        buttonSize.set(size);
       }
-      current?.classList.remove("has-project-cursor");
-      current = image;
-      current.classList.add("has-project-cursor");
-      setSlug(image.closest("a").pathname.split("/").filter(Boolean).pop());
-      sizing?.stop();
-      sizing = animate(scale, 1, { type: "spring", stiffness: 380, damping: 26 });
+
+      showButton(area.height > size + 24);
+      const distance = Math.hypot(mouse.x - buttonX.get(), mouse.y - buttonY.get());
+      fillButton(buttonShown && distance < size / 2);
     };
 
     const onMove = (event) => {
@@ -126,7 +170,6 @@ export function ProjectCursor() {
       mouse.y = event.clientY;
       update(event.target);
     };
-    // The page can move under a still mouse.
     const onScroll = () => {
       if (mouse.x >= 0) update(document.elementFromPoint(mouse.x, mouse.y));
     };
@@ -147,21 +190,36 @@ export function ProjectCursor() {
       document.documentElement.removeEventListener("pointerleave", onLeaveWindow);
       leave(true);
     };
-  }, [arrowX, pointerX, pointerY, scale, textX, x, y]);
+  }, []);
 
   return (
-    <motion.div className="project-cursor" style={{ x, y }} aria-hidden="true">
-      <motion.div
-        ref={circleRef}
-        className="project-cursor-circle"
-        style={{ x: "-50%", y: "-50%", scale, "--arrow-color": arrowColors[slug] ?? "#ffffff" }}
-      >
-        <Row x={textX}>{TEXT}</Row>
-        <Row x={arrowX}><Arrow /></Row>
-        <Row x={textX}>{TEXT}</Row>
-        <Row x={arrowX}><Arrow /></Row>
-        <Row x={textX}>{TEXT}</Row>
+    <div className="project-cursor" style={{ "--arrow-color": arrowColors[slug] ?? "#ffffff" }} aria-hidden="true">
+      <motion.div className="project-cursor-point" style={{ x: buttonX, y: buttonY }}>
+        <motion.div
+          ref={buttonRef}
+          className="project-cursor-button"
+          style={{ x: "-50%", y: "-50%", width: buttonSize, height: buttonSize, scale: buttonScale }}
+        >
+          <motion.svg className="project-cursor-text" viewBox="0 0 176 176" style={{ rotate: spin }}>
+            <path id="project-cursor-ring" d="M88 88m-69 0a69 69 0 1 1 138 0a69 69 0 1 1 -138 0" fill="none" />
+            <text textLength="432" lengthAdjust="spacing">
+              <textPath href="#project-cursor-ring" textLength="432" lengthAdjust="spacing">{TEXT}</textPath>
+            </text>
+          </motion.svg>
+          <span className="project-cursor-disc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 12h16M13 5l7 7-7 7" />
+            </svg>
+          </span>
+        </motion.div>
       </motion.div>
-    </motion.div>
+
+      <motion.div className="project-cursor-point" style={{ x: trailX, y: trailY }}>
+        <motion.div className="project-cursor-trail" style={{ x: "-50%", y: "-50%", scale: mouseScale }} />
+      </motion.div>
+      <motion.div className="project-cursor-point" style={{ x: mouseX, y: mouseY }}>
+        <motion.div className="project-cursor-dot" style={{ x: "-50%", y: "-50%", scale: mouseScale }} />
+      </motion.div>
+    </div>
   );
 }
