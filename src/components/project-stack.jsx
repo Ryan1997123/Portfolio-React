@@ -23,6 +23,7 @@ export function ProjectStack({ children, className = "", ...props }) {
     const query = window.matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)");
     const check = () => {
       const stack = ref.current;
+      if (!stack) return;
       const cards = [...stack.children];
       // Every card takes the height of the tallest, so none shows below the one on top.
       stack.style.removeProperty("--card-height");

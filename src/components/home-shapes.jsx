@@ -1,9 +1,12 @@
+import { Link } from "react-router-dom";
 import "./home-shapes.css";
 
 // One simple shape for each project, in that project's color.
 const shapes = [
   {
-    name: "pill", // ICOTYDE
+    slug: "icotyde",
+    name: "ICOTYDE",
+    shape: "pill",
     art: (
       <g transform="rotate(-45 50 50)">
         <path d="M50 28H26a22 22 0 0 0 0 44h24z" fill="#a0a7ff" />
@@ -12,7 +15,9 @@ const shapes = [
     ),
   },
   {
-    name: "house", // AAR Construction
+    slug: "aar-construction",
+    name: "AAR Construction",
+    shape: "house",
     art: (
       <>
         <path d="M50 8 92 44v48H8V44z" fill="#ffcc00" />
@@ -21,16 +26,23 @@ const shapes = [
     ),
   },
   {
-    name: "joint", // TREMFYA
+    slug: "tremfya-unmet-need",
+    name: "TREMFYA",
+    shape: "bone",
     art: (
-      <g transform="rotate(38 50 50)">
-        <path className="home-shape-bone" d="M38-4h24v22a23 23 0 1 1-24 0z" fill="#ff9cb3" />
-        <path d="M17 49h6a29 29 0 0 0 54 0h6v10c0 16-12 20-18 26v19H35V85c-6-6-18-10-18-26z" fill="#ffc9d5" />
+      <g transform="rotate(40 50 50)" fill="#ff9cb3">
+        <path d="M18 39h64v22H18z" />
+        <circle cx="16" cy="36" r="15" />
+        <circle cx="16" cy="64" r="15" />
+        <circle cx="84" cy="36" r="15" />
+        <circle cx="84" cy="64" r="15" />
       </g>
     ),
   },
   {
-    name: "pin", // Infusion locator
+    slug: "infusion-locator",
+    name: "Infusion locator",
+    shape: "pin",
     art: (
       <>
         <path d="M50 94S84 64 84 40a34 34 0 1 0-68 0c0 24 34 54 34 54z" fill="#0075b0" />
@@ -39,7 +51,9 @@ const shapes = [
     ),
   },
   {
-    name: "file", // Secure File Transfer
+    slug: "secure-file-transfer",
+    name: "Secure file transfer",
+    shape: "file",
     art: (
       <>
         <path d="M17 8h42l24 24v60H17z" fill="#ffd6bf" />
@@ -48,7 +62,9 @@ const shapes = [
     ),
   },
   {
-    name: "controller", // Gaming gear
+    slug: "gaming-gear",
+    name: "Gaming gear app",
+    shape: "controller",
     art: (
       <>
         <path d="M28 24h44c13 0 20 10 22 24l4 20c2 12-12 18-20 9l-9-11H31l-9 11c-8 9-22 3-20-9l4-20c2-14 9-24 22-24z" fill="#7de8cd" />
@@ -60,15 +76,16 @@ const shapes = [
   },
 ];
 
-/** Small shapes beside the Home headline. They pop in one by one, and move when you hover them. */
+/** Small shapes beside the Home headline. Each one shows its project's name on hover and opens the project. */
 export function HomeShapes() {
   return (
-    <div className="home-shapes" aria-hidden="true">
-      {shapes.map(({ name, art }, index) => (
-        <span className={`home-shape is-${name}`} key={name} style={{ "--shape-index": index }}>
-          <svg viewBox="0 0 100 100">{art}</svg>
-        </span>
+    <nav className="home-shapes" aria-label="Projects by shape">
+      {shapes.map(({ slug, name, shape, art }, index) => (
+        <Link className={`home-shape is-${shape}`} key={slug} to={`/work/${slug}`} style={{ "--shape-index": index }}>
+          <svg viewBox="0 0 100 100" aria-hidden="true">{art}</svg>
+          <span>{name}</span>
+        </Link>
       ))}
-    </div>
+    </nav>
   );
 }
