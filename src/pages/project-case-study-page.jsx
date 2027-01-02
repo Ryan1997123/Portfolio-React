@@ -7,6 +7,7 @@ import { CountUp, EASE, ImageReveal, Reveal, RiseTitle } from "../components/mot
 import { CompareSlider } from "../components/compare-slider";
 import { ProjectZoom } from "../components/project-zoom";
 import { SequenceImage } from "../components/sequence-image";
+import { ReadingProgress } from "../components/reading-progress";
 import "./project-case-study-page.css";
 
 const projectFiles = import.meta.glob("../data/site/projects/*.json", {
@@ -271,6 +272,7 @@ export function ProjectCaseStudyPage() {
 
   return (
     <SiteShell>
+      <ReadingProgress key={project.slug} slug={project.slug} />
       <article className="project-page site-container">
         <header className="project-header">
           <p className="project-kicker">{project.kicker}</p>

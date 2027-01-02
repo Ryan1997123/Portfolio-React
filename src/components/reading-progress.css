@@ -1,0 +1,21 @@
+/* It sits under the nav, so it shows when the nav slides away. */
+.reading-progress {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 8px;
+  background: var(--nav-color);
+  pointer-events: none;
+  transform-origin: 0 50%;
+}
+
+/* These nav colors are too light to see on white, so the bar uses a stronger one. */
+.reading-progress.is-secure-file-transfer {
+  background: #ff9d66;
+}
+
+.reading-progress.is-care-pathway-touchscreen {
+  background: #ff7a66;
+}
