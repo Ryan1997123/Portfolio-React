@@ -17,7 +17,17 @@ const projectNavColors = {
   icotyde: "#a0a7ff",
   "aar-construction": "#ffcc00",
   "tremfya-unmet-need": "#ff9cb3",
+  "infusion-locator": "#0075b0",
+  "secure-file-transfer": "#ffd6bf",
+  melody: "#a0a7ff",
+  "gaming-gear": "#7de8cd",
+  flarecast: "#f4a9c8",
+  qutenza: "#5b1a6b",
+  "care-pathway-touchscreen": "#f8dfda",
 };
+
+// These two are dark, so they need white text.
+const darkNavColors = ["#0075b0", "#5b1a6b"];
 
 const featuredNavColors = {
   icotyde: "#a0a7ff",
@@ -112,7 +122,7 @@ export function SiteShell({ children, showFooter = true }) {
   return (
     <div
       className="site-shell"
-      style={{ "--nav-color": navColor, "--nav-ink": navColor === "#ffffff" ? "#0e1216" : "#0e1216" }}
+      style={{ "--nav-color": navColor, "--nav-ink": darkNavColors.includes(navColor) ? "#ffffff" : "#0e1216" }}
     >
       <a className="site-skip-link" href="#main-content">
         Skip to content

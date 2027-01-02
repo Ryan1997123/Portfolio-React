@@ -217,3 +217,7 @@
 ::view-transition-group(site-header) {
   z-index: 1;
 }
+
+.site-header :where(a, button):focus-visible {
+  outline-color: var(--nav-ink);
+}
