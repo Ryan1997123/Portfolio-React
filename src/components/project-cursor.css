@@ -1,0 +1,26 @@
+.project-cursor {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.project-cursor span {
+  position: absolute;
+  padding: 11px 20px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.has-project-cursor,
+.has-project-cursor * {
+  cursor: none;
+}

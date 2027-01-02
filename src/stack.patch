@@ -1,0 +1,241 @@
+diff --git a/src/components/project-stack.css b/src/components/project-stack.css
+new file mode 100644
+index 0000000..11d4053
+--- /dev/null
++++ b/src/components/project-stack.css
+@@ -0,0 +1,22 @@
++.project-stack { display: flex; flex-direction: column; gap: 40px; }
++
++.project-stack.is-stacked .project-stack-card { position: sticky; top: var(--stack-top); }
++
++.project-stack-inner { transform-origin: 50% 0; }
++
++.project-stack .home-featured-project {
++  min-height: var(--card-height, 0);
++  padding: 48px;
++  border-radius: 4px;
++  background: var(--card-color, var(--page));
++}
++
++/* The image background matches the card, so only the screens seem to float. */
++.project-stack .image-reveal > span { overflow: hidden; border-radius: 4px; }
++
++.project-stack .home-featured-caption > span:not(.text-link) { color: var(--ink); }
++
++@media (max-width: 899px) {
++  .project-stack { gap: 24px; }
++  .project-stack .home-featured-project { padding: 20px 20px 32px; }
++}
+diff --git a/src/components/project-stack.jsx b/src/components/project-stack.jsx
+new file mode 100644
+index 0000000..1a37ea2
+--- /dev/null
++++ b/src/components/project-stack.jsx
+@@ -0,0 +1,105 @@
++import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
++import { Children, useEffect, useRef, useState } from "react";
++import "./project-stack.css";
++
++const TOP = 20; // Where the first card stops, in pixels from the top of the screen.
++const STEP = 14; // How much of each card stays visible above the next one.
++const SHRINK = 0.045; // How much a card shrinks each time another one covers it.
++const DRIFT = 64; // How far the images travel inside their cards, in pixels.
++
++const clamp = (value) => Math.min(1, Math.max(0, value));
++
++/**
++ * Cards that stop at the top of the screen and stack up as you scroll.
++ * It only stacks when a whole card fits on the screen. On phones, small windows
++ * and with reduced motion turned on, the cards scroll normally.
++ */
++export function ProjectStack({ children, className = "", ...props }) {
++  const ref = useRef(null);
++  const [stacked, setStacked] = useState(false);
++  const { scrollY } = useScroll();
++
++  useEffect(() => {
++    const query = window.matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)");
++    const check = () => {
++      const stack = ref.current;
++      const cards = [...stack.children];
++      // Every card takes the height of the tallest, so none shows below the one on top.
++      stack.style.removeProperty("--card-height");
++      const tallest = Math.max(...cards.map((card) => card.offsetHeight));
++      const fits = tallest + TOP + (cards.length - 1) * STEP + 12 <= window.innerHeight;
++      const canStack = query.matches && fits;
++      if (canStack) stack.style.setProperty("--card-height", `${tallest}px`);
++      setStacked(canStack);
++    };
++    check();
++    const observer = new ResizeObserver(check);
++    observer.observe(ref.current);
++    window.addEventListener("resize", check);
++    query.addEventListener("change", check);
++    return () => {
++      observer.disconnect();
++      window.removeEventListener("resize", check);
++      query.removeEventListener("change", check);
++    };
++  }, []);
++
++  const update = () => {
++    if (!ref.current) return;
++    const cards = [...ref.current.children];
++    const tops = cards.map((card) => card.getBoundingClientRect().top);
++
++    cards.forEach((card, index) => {
++      const inner = card.firstElementChild;
++      const image = card.querySelector("img");
++      if (!stacked) {
++        inner.style.transform = "";
++        if (image) image.style.transform = "";
++        return;
++      }
++      // How much of this card each later card has covered, from 0 to 1.
++      const covered = tops
++        .slice(index + 1)
++        .reduce((total, top) => total + clamp(1 - (top - tops[index]) / card.offsetHeight), 0);
++      const stop = TOP + index * STEP;
++      const entering = clamp((tops[index] - stop) / (window.innerHeight - stop));
++      inner.style.transform = covered ? `scale(${1 - covered * SHRINK})` : "";
++      if (image) image.style.transform = entering ? `translateY(${entering * DRIFT}px)` : "";
++    });
++  };
++
++  useMotionValueEvent(scrollY, "change", update);
++  useEffect(update, [stacked]);
++
++  return (
++    <section ref={ref} className={`project-stack ${stacked ? "is-stacked" : ""} ${className}`} {...props}>
++      {Children.map(children, (child, index) => (
++        <div className="project-stack-card" style={{ "--stack-top": `${TOP + index * STEP}px` }}>
++          <div className="project-stack-inner">{child}</div>
++        </div>
++      ))}
++    </section>
++  );
++}
++
++/** A figure that scrolls a little slower or faster than the page. Wide screens only. */
++export function DriftFigure({ distance, children }) {
++  const ref = useRef(null);
++  const [enabled, setEnabled] = useState(false);
++  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
++  const y = useTransform(scrollYProgress, [0, 1], [distance, -distance]);
++
++  useEffect(() => {
++    const query = window.matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)");
++    const check = () => setEnabled(query.matches);
++    check();
++    query.addEventListener("change", check);
++    return () => query.removeEventListener("change", check);
++  }, []);
++
++  return (
++    <figure ref={ref}>
++      <motion.div style={{ y: enabled ? y : 0 }}>{children}</motion.div>
++    </figure>
++  );
++}
+diff --git a/src/components/site-shell.jsx b/src/components/site-shell.jsx
+index 92df447..633d41b 100644
+--- a/src/components/site-shell.jsx
++++ b/src/components/site-shell.jsx
+@@ -65,18 +65,11 @@ export function SiteShell({ children, showFooter = true }) {
+       const updateFeaturedColor = () => {
+         const viewportMarker = window.innerHeight * 0.42;
+         let active = null;
+-        let distance = Infinity;
+ 
++        // The cards stack, so the last one to pass the marker is the one on top.
+         featured.forEach((item) => {
+           const rect = item.getBoundingClientRect();
+-          if (rect.bottom > 0 && rect.top < window.innerHeight) {
+-            const itemMarker = Math.max(rect.top, 0) + Math.min(rect.height, window.innerHeight) * 0.5;
+-            const nextDistance = Math.abs(itemMarker - viewportMarker);
+-            if (nextDistance < distance) {
+-              distance = nextDistance;
+-              active = item.dataset.homeFeatured;
+-            }
+-          }
++          if (rect.top < viewportMarker && rect.bottom > 90) active = item.dataset.homeFeatured;
+         });
+ 
+         setNavColor(active ? (featuredNavColors[active] || "#ffffff") : "#ffffff");
+diff --git a/src/pages/redesign-pages.css b/src/pages/redesign-pages.css
+index b827547..f1f3b50 100644
+--- a/src/pages/redesign-pages.css
++++ b/src/pages/redesign-pages.css
+@@ -73,8 +73,6 @@
+ }
+ 
+ .home-featured-list {
+-  display: grid;
+-  gap: 96px;
+   margin-top: 96px;
+ }
+ 
+diff --git a/src/pages/redesign-pages.jsx b/src/pages/redesign-pages.jsx
+index 69cb511..139b2c1 100644
+--- a/src/pages/redesign-pages.jsx
++++ b/src/pages/redesign-pages.jsx
+@@ -4,9 +4,19 @@ import pages from "../data/site/pages.json";
+ import { SiteShell } from "../components/site-shell";
+ import { CountUp, ImageReveal, Reveal, RiseTitle } from "../components/motion";
+ import { ProjectLink } from "../components/project-link";
++import { DriftFigure, ProjectStack } from "../components/project-stack";
+ import { Portrait } from "../components/portrait";
+ import "./redesign-pages.css";
+ 
++// These match the backgrounds of the project images.
++const cardColors = {
++  icotyde: "#dccff6",
++  "aar-construction": "#ffcc00",
++  "tremfya-unmet-need": "#fadcd8",
++};
++
++const photoDrift = [14, 44, -14];
++
+ const imagePath = (src) => `/${src.replace(/^\/+/, "")}`;
+ 
+ function ContentImage({ image, className = "" }) {
+@@ -87,13 +97,14 @@ export function HomePage() {
+ 
+         <StatList items={home.stats} className="home-stats" />
+ 
+-        <section className="home-featured-list" aria-label="Featured projects">
++        <ProjectStack className="home-featured-list" aria-label="Featured projects">
+           {home.featured.map((project) => (
+             <ProjectLink
+               className="home-featured-project"
+               data-home-featured={project.slug}
+               key={project.slug}
+               slug={project.slug}
++              style={{ "--card-color": cardColors[project.slug] }}
+             >
+               <ImageReveal><ContentImage image={project.image} className="home-featured-image" /></ImageReveal>
+               <div className="home-featured-copy">
+@@ -107,7 +118,7 @@ export function HomePage() {
+               </div>
+             </ProjectLink>
+           ))}
+-        </section>
++        </ProjectStack>
+ 
+         <section className="home-more-projects">
+           <PageSectionHeading>{home.more.heading}</PageSectionHeading>
+@@ -244,11 +255,11 @@ export function AboutPage() {
+         </div>
+ 
+         <div className="about-photo-grid">
+-          {about.photos.map((photo) => (
+-            <figure key={photo.src}>
++          {about.photos.map((photo, index) => (
++            <DriftFigure key={photo.src} distance={photoDrift[index % photoDrift.length]}>
+               <ContentImage image={photo} />
+               <figcaption>{photo.caption}</figcaption>
+-            </figure>
++            </DriftFigure>
+           ))}
+         </div>
+ 

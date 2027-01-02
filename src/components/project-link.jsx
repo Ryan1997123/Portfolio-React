@@ -18,7 +18,7 @@ async function projectPageReady() {
 }
 
 /** A project card link. Its image grows into the main image on the project page. */
-export function ProjectLink({ slug, children, ...props }) {
+export function ProjectLink({ slug, children, className = "", ...props }) {
   const navigate = useNavigate();
 
   const preload = () => {
@@ -45,7 +45,14 @@ export function ProjectLink({ slug, children, ...props }) {
   };
 
   return (
-    <Link to={`/work/${slug}`} onClick={open} onPointerEnter={preload} onFocus={preload} {...props}>
+    <Link
+      className={`project-link ${className}`}
+      to={`/work/${slug}`}
+      onClick={open}
+      onPointerEnter={preload}
+      onFocus={preload}
+      {...props}
+    >
       {children}
     </Link>
   );

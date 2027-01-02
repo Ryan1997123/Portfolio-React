@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom'
 import { AboutPage, ContactPage, HomePage, ResumePage, WorkPage } from './pages/redesign-pages'
 import { NotFoundPage } from './pages/redesign-pages'
 import { ProjectCaseStudyPage } from './pages/project-case-study-page'
+import { ProjectCursor } from './components/project-cursor'
 import { Analytics } from '@vercel/analytics/react'
 
 const LazyPhotographyPage = lazy(() =>
@@ -29,6 +30,7 @@ export function AppRoutes({
   return (
     <>
       <ScrollToTop />
+      <ProjectCursor />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route
