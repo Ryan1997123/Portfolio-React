@@ -89,6 +89,7 @@ export function HomePage() {
           {home.featured.map((project) => (
             <Link
               className="home-featured-project"
+              data-home-featured={project.slug}
               key={project.slug}
               to={`/work/${project.slug}`}
             >

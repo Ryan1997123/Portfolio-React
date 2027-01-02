@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import contact from "../data/site/contact.json";
 import { SiteShell } from "../components/site-shell";
 import { motion, useReducedMotion } from "motion/react";
-import { CountUp, EASE, Reveal, RiseTitle } from "../components/motion";
+import { CountUp, EASE, ImageReveal, Reveal, RiseTitle } from "../components/motion";
 import "./project-case-study-page.css";
 
 const projectFiles = import.meta.glob("../data/site/projects/*.json", {
@@ -133,10 +133,10 @@ function ProjectImages({ block }) {
         <figure key={item.src}>
           {item.dense ? (
             <div className="project-dense-image" role="region" tabIndex={0} aria-label={`Scrollable image: ${item.alt}`}>
-              <ProjectImage image={item} />
+              <ImageReveal><ProjectImage image={item} /></ImageReveal>
             </div>
           ) : (
-            <ProjectImage image={item} />
+            <ImageReveal><ProjectImage image={item} /></ImageReveal>
           )}
           {item.caption && (
             <figcaption>
@@ -173,7 +173,7 @@ function ProjectDecisions({ items }) {
             <p><strong>Why</strong>{item.why}</p>
             <p><strong>What I gave up</strong>{item.gaveUp}</p>
           </div>
-          <ProjectImage image={item.image} />
+          <ImageReveal><ProjectImage image={item.image} /></ImageReveal>
         </article>
       ))}
     </div>
@@ -274,7 +274,7 @@ export function ProjectCaseStudyPage() {
           </dl>
         </header>
 
-        <ProjectImage image={project.hero} className="project-hero" priority />
+        <ImageReveal className="project-hero-reveal"><ProjectImage image={project.hero} className="project-hero" priority /></ImageReveal>
         {project.stats?.length > 0 && <ProjectStats items={project.stats} />}
 
         <div className="project-body-layout">

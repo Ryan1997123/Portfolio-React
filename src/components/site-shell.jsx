@@ -13,11 +13,87 @@ const navigation = [
   { href: "/contact", label: "Contact" },
 ];
 
+const projectNavColors = {
+  icotyde: "#a0a7ff",
+  "aar-construction": "#ffcc00",
+  "tremfya-unmet-need": "#ff9cb3",
+};
+
+const featuredNavColors = {
+  icotyde: "#a0a7ff",
+  "aar-construction": "#ffcc00",
+  "tremfya-unmet-need": "#ff9cb3",
+};
+
 export function SiteShell({ children, showFooter = true }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const [navColor, setNavColor] = useState("#ffffff");
   const menuButtonRef = useRef(null);
   const location = useLocation();
   const reduced = useReducedMotion();
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+
+    const updateHeader = () => {
+      if (menuOpen) {
+        setHeaderHidden(false);
+        lastY = window.scrollY;
+        return;
+      }
+
+      const currentY = window.scrollY;
+      const delta = currentY - lastY;
+      if (Math.abs(delta) > 8) {
+        if (delta > 0 && currentY > 80) setHeaderHidden(true);
+        if (delta < 0) setHeaderHidden(false);
+        lastY = currentY;
+      }
+    };
+
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (location.pathname === "/") {
+      setNavColor("#ffffff");
+      const featured = [...document.querySelectorAll("[data-home-featured]")];
+      if (!featured.length) return undefined;
+
+      const updateFeaturedColor = () => {
+        const viewportMarker = window.innerHeight * 0.42;
+        let active = null;
+        let distance = Infinity;
+
+        featured.forEach((item) => {
+          const rect = item.getBoundingClientRect();
+          if (rect.bottom > 0 && rect.top < window.innerHeight) {
+            const itemMarker = Math.max(rect.top, 0) + Math.min(rect.height, window.innerHeight) * 0.5;
+            const nextDistance = Math.abs(itemMarker - viewportMarker);
+            if (nextDistance < distance) {
+              distance = nextDistance;
+              active = item.dataset.homeFeatured;
+            }
+          }
+        });
+
+        setNavColor(active ? (featuredNavColors[active] || "#ffffff") : "#ffffff");
+      };
+
+      updateFeaturedColor();
+      window.addEventListener("scroll", updateFeaturedColor, { passive: true });
+      window.addEventListener("resize", updateFeaturedColor);
+      return () => {
+        window.removeEventListener("scroll", updateFeaturedColor);
+        window.removeEventListener("resize", updateFeaturedColor);
+      };
+    }
+
+    const projectMatch = location.pathname.match(/^\/work\/([^/?#]+)/);
+    setNavColor(projectMatch ? (projectNavColors[projectMatch[1]] || "#ffffff") : "#ffffff");
+  }, [location.pathname]);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -36,12 +112,19 @@ export function SiteShell({ children, showFooter = true }) {
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (!menuOpen) setHeaderHidden(false);
+  }, [menuOpen]);
+
   return (
-    <div className="site-shell">
+    <div
+      className="site-shell"
+      style={{ "--nav-color": navColor, "--nav-ink": navColor === "#ffffff" ? "#0e1216" : "#0e1216" }}
+    >
       <a className="site-skip-link" href="#main-content">
         Skip to content
       </a>
-      <header className="site-header">
+      <header className={`site-header${headerHidden ? " is-hidden" : ""}${menuOpen ? " is-menu-open" : ""}`}>
         <div className="site-container site-header-inner">
           <Link className="site-wordmark" to="/">
             Ryan Monaghan

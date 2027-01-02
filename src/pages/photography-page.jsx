@@ -2,6 +2,7 @@ import { X } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import photography from "../data/site/photography.js";
 import { SiteShell } from "../components/site-shell";
+import { RiseTitle } from "../components/motion";
 import "./photography-page.css";
 
 function PhotographyGallery() {
@@ -86,7 +87,7 @@ export function PhotographyPage() {
       <div className="site-container photography-page">
         <header className="photography-intro">
           <p>PHOTOGRAPHY</p>
-          <h1>Photographs by Ryan</h1>
+          <RiseTitle lines="Photographs by Ryan" />
           <p>Photos I have taken along the way, from places I have visited to details I did not want to forget.</p>
         </header>
         <PhotographyGallery />

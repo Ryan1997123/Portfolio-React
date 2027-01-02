@@ -9,6 +9,22 @@
   margin-inline: auto;
 }
 
+.site-header {
+  position: sticky;
+  z-index: 100;
+  top: 0;
+  background: var(--nav-color);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header.is-hidden {
+  transform: translateY(-100%);
+}
+
+.site-header.is-menu-open {
+  transform: translateY(0);
+}
+
 .site-header-inner {
   display: flex;
   min-height: 88px;
@@ -19,7 +35,7 @@
 
 .site-wordmark,
 .site-navigation-link {
-  color: var(--ink);
+  color: var(--nav-ink);
   font-size: 16px;
   text-decoration: none;
 }
@@ -51,7 +67,7 @@
   justify-content: center;
   border: 1px solid var(--line);
   background: transparent;
-  color: var(--ink);
+  color: var(--nav-ink);
   cursor: pointer;
 }
 
@@ -173,6 +189,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
+
   .site-main {
     animation: none;
   }
