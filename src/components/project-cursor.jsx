@@ -2,8 +2,7 @@ import { animate, motion, useMotionValue, useSpring, useTransform } from "motion
 import { useEffect, useRef, useState } from "react";
 import "./project-cursor.css";
 
-const TEXT = "Read case study · Read case study ·
-0";
+const TEXT = "Read case study · Read case study ·\u00a0";
 const SPIN = 14;
 const DRIFT = 0.1;
 const SIZE = { min: 132, max: 176 };
