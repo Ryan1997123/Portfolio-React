@@ -70,7 +70,7 @@
   overflow: hidden;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: #f2f3f5;
   color: #fff;
   text-align: left;

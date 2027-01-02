@@ -7,12 +7,12 @@
 .project-stack .home-featured-project {
   min-height: var(--card-height, 0);
   padding: 48px;
-  border-radius: 4px;
+  border-radius: var(--radius-large);
   background: var(--card-color, var(--page));
 }
 
 /* The image background matches the card, so only the screens seem to float. */
-.project-stack .image-reveal > span { overflow: hidden; border-radius: 4px; }
+  .project-stack .image-reveal > span { overflow: hidden; border-radius: var(--radius); }
 
 .project-stack .home-featured-caption > span:not(.text-link) { color: var(--ink); }
 
