@@ -1,45 +1,50 @@
-import { projects } from "./data/projects.js";
+import pages from "./data/site/pages.json";
+import contact from "./data/site/contact.json";
+
+const projectFiles = import.meta.glob("./data/site/projects/*.json", {
+  eager: true,
+  import: "default",
+});
+const projects = Object.values(projectFiles);
 
 export const SITE_URL = "https://www.ryandesigns.io";
 export const SOCIAL_IMAGE_URL = `${SITE_URL}/ryan-monaghan-social-preview.png`;
 
-const defaultDescription =
-  "Ryan Monaghan is a New York product designer and front-end developer creating accessible digital products, healthcare experiences, design systems, and React interfaces.";
-
 const staticPages = {
   "/": {
-    title: "Ryan Monaghan | Product Designer & Front-End Developer",
-    description: defaultDescription,
+    title: pages.home.title.join(" "),
+    description: pages.home.intro,
   },
   "/about": {
-    title: "About Ryan Monaghan | Product Designer in New York",
-    description:
-      "Learn about Ryan Monaghan, a New York product designer with 5+ years of experience in UX, healthcare, SaaS, design systems, and front-end development.",
+    title: pages.about.title.join(" "),
+    description: pages.about.paragraphs.join(" "),
   },
   "/work": {
-    title: "Product Design Case Studies | Ryan Monaghan",
-    description:
-      "Explore Ryan Monaghan's product design portfolio, including healthcare websites, mobile UX, interactive experiences, research, prototypes, and design systems.",
+    title: pages.work.title,
+    description: pages.work.intro,
   },
   "/photography": {
-    title: "Photography | Ryan Monaghan",
-    description:
-      "A collection of travel and street photography by New York product designer Ryan Monaghan, documenting places, architecture, and details from around the world.",
+    title: "Photographs by Ryan",
+    description: "Photos I have taken along the way, from places I have visited to details I did not want to forget.",
+  },
+  "/resume": {
+    title: pages.resume.title,
+    description: pages.resume.intro,
   },
   "/contact": {
-    title: "Contact Ryan Monaghan | Product Designer",
-    description:
-      "Contact Ryan Monaghan about product design roles, UX and front-end collaborations, commissions, or digital product work in New York and beyond.",
+    title: contact.title,
+    description: contact.intro,
   },
 };
 
 export const SEO_ROUTES = [
   "/",
-  "/about",
   "/work",
-  ...projects.map((project) => `/work/${project.slug}`),
-  "/photography",
+  "/about",
+  "/resume",
   "/contact",
+  "/photography",
+  ...projects.map((project) => `/work/${project.slug}`),
 ];
 
 function normalizePathname(value) {
@@ -53,20 +58,21 @@ export function getPageMetadata(value) {
   const projectSlug = pathname.startsWith("/work/")
     ? pathname.slice("/work/".length)
     : null;
-  const project = projectSlug
-    ? projects.find((item) => item.slug === projectSlug)
-    : null;
+  const project = projectSlug ? projects.find((item) => item.slug === projectSlug) : null;
   const staticPage = staticPages[pathname];
   const isIndexable = Boolean(staticPage || project);
+  const projectDescription = project?.intro || project?.sections
+    .flatMap((section) => section.blocks)
+    .find((block) => block.type === "text")?.paragraphs?.[0] || "";
 
   const page = project
     ? {
-        title: `${project.title} Case Study | Ryan Monaghan`,
-        description: project.summary || project.description,
+        title: project.title,
+        description: projectDescription,
       }
     : staticPage || {
-        title: "Page Not Found | Ryan Monaghan",
-        description: defaultDescription,
+        title: "Page not found",
+        description: "",
       };
 
   return {
@@ -93,7 +99,7 @@ export function getStructuredData(metadata) {
       "@id": websiteId,
       url: `${SITE_URL}/`,
       name: "Ryan Monaghan Portfolio",
-      description: defaultDescription,
+      description: pages.home.intro,
       inLanguage: "en-US",
     },
     {
@@ -102,7 +108,7 @@ export function getStructuredData(metadata) {
       name: "Ryan Monaghan",
       url: `${SITE_URL}/`,
       image: SOCIAL_IMAGE_URL,
-      jobTitle: "Product Designer and Front-End Developer",
+      jobTitle: pages.resume.experience[0].role,
       address: {
         "@type": "PostalAddress",
         addressLocality: "New York",
@@ -134,12 +140,12 @@ export function getStructuredData(metadata) {
     graph.push({
       "@type": "CreativeWork",
       name: metadata.project.title,
-      description: metadata.project.summary || metadata.project.description,
+      description: metadata.description,
       url: metadata.canonical,
       mainEntityOfPage: { "@id": webpageId },
       author: { "@id": personId },
       image: SOCIAL_IMAGE_URL,
-      keywords: metadata.project.category,
+      keywords: metadata.project.kicker,
     });
   }
 

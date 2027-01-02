@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/funnel-display";
 @import "@fontsource-variable/funnel-sans";
-@import "@fontsource-variable/jetbrains-mono";
 
 :root {
   --ink: #0e1216;
@@ -25,7 +24,7 @@
 
   --font-display: 'Funnel Display Variable', sans-serif;
   --font-body: 'Funnel Sans Variable', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', monospace;
+  --font-mono: 'Funnel Sans Variable', sans-serif;
   --sans: var(--font-body);
   --heading: var(--font-display);
   --mono: var(--font-mono);
@@ -252,7 +251,7 @@ code {
   --font-sans: 'Funnel Sans Variable', sans-serif;
   --font-display: 'Funnel Display Variable', sans-serif;
   --font-heading: 'Funnel Display Variable', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', monospace;
+  --font-mono: 'Funnel Sans Variable', sans-serif;
   --color-ink: #0e1216;
   --color-muted: #525b66;
   --color-line: #dde0e6;

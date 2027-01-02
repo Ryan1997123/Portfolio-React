@@ -1,9 +1,18 @@
 {
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/work/velocity", "destination": "/work/icotyde", "permanent": true },
+    { "source": "/work/imaavy-caregiver-resource", "destination": "/work/infusion-locator", "permanent": true },
+    { "source": "/work/itp-animated-banner", "destination": "/work", "permanent": true },
+    { "source": "/work/sibos-tote-bag", "destination": "/work", "permanent": true },
+    { "source": "/work/lilly-alzheimers-digital-panels", "destination": "/work/care-pathway-touchscreen", "permanent": true },
+    { "source": "/work/gl-hcp-ectrims-booth", "destination": "/work", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/about", "destination": "/about.html" },
     { "source": "/work", "destination": "/work.html" },
     { "source": "/work/:slug", "destination": "/work/:slug.html" },
+    { "source": "/resume", "destination": "/resume.html" },
     { "source": "/photography", "destination": "/photography.html" },
     { "source": "/contact", "destination": "/contact.html" }
   ]
