@@ -7,6 +7,7 @@ import { CountUp, EASE, ImageReveal, Reveal, RiseTitle } from "../components/mot
 import { CompareSlider } from "../components/compare-slider";
 import { ProjectZoom } from "../components/project-zoom";
 import { SequenceImage } from "../components/sequence-image";
+import { getPhoneImage } from "../data/phone-images";
 import { ReadingProgress } from "../components/reading-progress";
 import "./project-case-study-page.css";
 
@@ -21,7 +22,8 @@ const projectsBySlug = new Map(
 const imagePath = (src) => `/${src.replace(/^\/+/, "")}`;
 
 function ProjectImage({ image, className = "", priority = false }) {
-  return (
+  const phone = getPhoneImage(image.src);
+  const picture = (
     <img
       className={className}
       src={imagePath(image.src)}
@@ -32,6 +34,13 @@ function ProjectImage({ image, className = "", priority = false }) {
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
     />
+  );
+  if (!phone) return picture;
+  return (
+    <picture>
+      <source media="(max-width: 639px)" srcSet={imagePath(phone.src)} width={phone.width} height={phone.height} />
+      {picture}
+    </picture>
   );
 }
 
@@ -135,14 +144,15 @@ function ProjectImages({ block }) {
     <div className="project-image-grid" style={{ "--image-columns": block.columns || 1 }}>
       {block.items.map((item) => (
         <figure key={item.src}>
-          {item.dense ? (
-            <div className="project-dense-image" role="region" tabIndex={0} aria-label={`Scrollable image: ${item.alt}`}>
-              {item.sequence ? (
+          {item.sequence ? (
+            <>
+              <div className="project-wide-only">
                 <SequenceImage image={item} sequence={item.sequence} />
-              ) : (
+              </div>
+              <div className="project-phone-only">
                 <ImageReveal><ProjectImage image={item} /></ImageReveal>
-              )}
-            </div>
+              </div>
+            </>
           ) : (
             <ImageReveal><ProjectImage image={item} /></ImageReveal>
           )}

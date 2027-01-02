@@ -273,8 +273,8 @@
   color: #0e1216;
 }
 
-.project-dense-image {
-  max-width: 100%;
+.project-phone-only {
+  display: none;
 }
 
 .project-next {
@@ -423,24 +423,12 @@
     gap: 20px;
   }
 
-  .project-image-grid figure:has(.project-dense-image) {
-    min-width: 0;
+  .project-wide-only {
+    display: none;
   }
 
-  .project-dense-image {
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    border-radius: var(--radius);
-  }
-
-  .project-dense-image:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 4px;
-  }
-
-  .project-dense-image img {
-    width: 760px;
-    max-width: none;
+  .project-phone-only {
+    display: block;
   }
 
   .project-steps {
