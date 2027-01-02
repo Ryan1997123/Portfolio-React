@@ -307,7 +307,7 @@
 }
 
 .work-featured-caption {
-  max-width: 540px;
+  max-width: 900px;
   margin-top: 20px;
 }
 
@@ -328,6 +328,12 @@
 .work-featured-caption .project-note {
   margin-top: 12px;
   font-size: 17px;
+}
+
+@media (min-width: 900px) {
+  .work-featured-caption .project-note {
+    white-space: nowrap;
+  }
 }
 
 .work-featured-aside {
