@@ -1,0 +1,294 @@
+{
+  "slug": "secure-file-transfer",
+  "kicker": "Secure file transfer, Premium Technology",
+  "title": "Make the safe way the easy way.",
+  "intro": "An internal tool that a fintech team uses to share sensitive files. I redesigned it so people who aren’t technical can use it with confidence.",
+  "meta": [
+    {
+      "label": "My role",
+      "value": "Sole product designer"
+    },
+    {
+      "label": "Company",
+      "value": "Premium Technology"
+    },
+    {
+      "label": "Worked with",
+      "value": "The development team"
+    },
+    {
+      "label": "Time",
+      "value": "2024 to 2025"
+    }
+  ],
+  "hero": {
+    "src": "images/projects/secure-file-transfer/hero.webp",
+    "width": 2192,
+    "height": 1200,
+    "alt": "The Secure File Transfer directory: a three-item menu, two main buttons and a list of folders."
+  },
+  "stats": [
+    {
+      "value": "1",
+      "label": "product designer on the project"
+    },
+    {
+      "value": "2",
+      "label": "main actions: create a folder or add a file"
+    },
+    {
+      "value": "3",
+      "label": "screen sizes for each main page"
+    },
+    {
+      "value": "4",
+      "label": "groups, from one long list of settings"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "The background",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "Premium Technology makes FinShare, software that large banks use. Its business team shares sensitive client and product files as part of everyday work.",
+            "Secure File Transfer is the internal tool they do that with."
+          ]
+        }
+      ],
+      "index": "Background",
+      "id": "the-background"
+    },
+    {
+      "heading": "The conflict",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "The team needed a clearer, more private way to share files, and most of the people using the tool weren’t technical.",
+            "There was also a limit on what I could change. The system ran on older Java code, so every idea had to fit what the developers could build."
+          ]
+        }
+      ],
+      "index": "Conflict",
+      "id": "the-conflict"
+    },
+    {
+      "heading": "Working it out",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "I looked at how other secure file tools handle folders, uploads and navigation. Then I sketched a rough version and worked with the developers to learn how each step would behave in code."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/secure-file-transfer/01-rough-version.webp",
+              "width": 1072,
+              "height": 800,
+              "alt": "The rough version. Plain boxes, to agree on what goes where.",
+              "caption": {
+                "title": "The rough version",
+                "text": "Plain boxes, to agree on what goes where."
+              }
+            },
+            {
+              "src": "images/projects/secure-file-transfer/02-finished-version.webp",
+              "width": 1072,
+              "height": 800,
+              "alt": "The finished version. The same structure, with clear buttons and room to read.",
+              "caption": {
+                "title": "The finished version",
+                "text": "The same structure, with clear buttons and room to read."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Process",
+      "id": "working-it-out"
+    },
+    {
+      "heading": "The decision",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "I kept the menu to three places: files, administrators and history. The main actions use the company’s blue and everything else stays quiet, so the next step is easy to spot."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/secure-file-transfer/03-layout-annotated.webp",
+              "width": 2192,
+              "height": 1440,
+              "alt": "The directory screen with three numbered markers: the menu, the two main buttons and the sortable columns.",
+              "dense": true
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. Three places to go",
+              "text": "Files, administrators and the audit history."
+            },
+            {
+              "title": "2. Two main actions",
+              "text": "Create a folder or add a file."
+            },
+            {
+              "title": "3. Sort any column",
+              "text": "By name, size or date."
+            }
+          ]
+        }
+      ],
+      "index": "Decision",
+      "id": "the-decision"
+    },
+    {
+      "heading": "No guessing",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "When a file is sensitive, people need to know it arrived. Every file shows its own progress, and if one fails, the screen says which one."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/secure-file-transfer/04-upload.webp",
+              "width": 1072,
+              "height": 880,
+              "alt": "Drop a file in. The size limit is right there, before anyone hits it.",
+              "caption": {
+                "title": "Drop a file in",
+                "text": "The size limit is right there, before anyone hits it."
+              }
+            },
+            {
+              "src": "images/projects/secure-file-transfer/05-results.webp",
+              "width": 1072,
+              "height": 880,
+              "alt": "See what worked and what didn’t. Two files arrived, and one needs another try.",
+              "caption": {
+                "title": "See what worked and what didn’t",
+                "text": "Two files arrived, and one needs another try."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Uploads",
+      "id": "no-guessing"
+    },
+    {
+      "heading": "Then it grew",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "More features joined the tool after that first version. In August 2024 the sidebar became a menu across the top, which gave wide tables more room.",
+            "The settings page had turned into one long list. In February 2025 I sorted it into four groups, so an administrator can find one setting without reading them all."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/secure-file-transfer/06-settings-before.webp",
+              "width": 2192,
+              "height": 1320,
+              "alt": "Before. Every setting in one long list.",
+              "dense": true,
+              "caption": {
+                "title": "Before",
+                "text": "Every setting in one long list."
+              }
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/secure-file-transfer/07-settings-after.webp",
+              "width": 2192,
+              "height": 1320,
+              "alt": "After. Four groups, sorted by what each setting is for.",
+              "dense": true,
+              "caption": {
+                "title": "After",
+                "text": "Four groups, sorted by what each setting is for."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Updates",
+      "id": "then-it-grew"
+    },
+    {
+      "heading": "A closer look",
+      "blocks": [
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/secure-file-transfer/08-sign-in-code.webp",
+              "width": 1072,
+              "height": 880,
+              "alt": "A code to sign in. Each person gets a one-time code by email.",
+              "caption": {
+                "title": "A code to sign in",
+                "text": "Each person gets a one-time code by email."
+              }
+            },
+            {
+              "src": "images/projects/secure-file-transfer/09-audit-history.webp",
+              "width": 1072,
+              "height": 880,
+              "alt": "A record of everything. Who did what, when, and whether it worked.",
+              "caption": {
+                "title": "A record of everything",
+                "text": "Who did what, when, and whether it worked."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Closer look",
+      "id": "a-closer-look"
+    },
+    {
+      "heading": "The resolution",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "The redesign shipped as a simpler tool for the business team, with clearer navigation and no need to replace the older system behind it. The main pages were designed for three desktop sizes.",
+            "I’ve replaced the client names, staff details and file names in these images to keep them private."
+          ]
+        }
+      ],
+      "index": "Resolution",
+      "id": "the-resolution"
+    }
+  ]
+}

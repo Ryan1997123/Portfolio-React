@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
+    "@fontsource-variable/funnel-display": "^6.0.1",
+    "@fontsource-variable/funnel-sans": "^6.0.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@phosphor-icons/react": "^2.1.10",
     "@vercel/analytics": "^2.0.1",

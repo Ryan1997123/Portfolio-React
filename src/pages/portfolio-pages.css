@@ -45,7 +45,7 @@
 
 
 .portfolio-shell h1 {
-  font-family: 'Basement Grotesque Norm', 'Arial Black', sans-serif !important;
+  font-family: var(--font-display) !important;
   font-weight: 900 !important;
 }
 
@@ -259,7 +259,7 @@
 .reveal-footer-columns h2 {
   margin: 0;
   color: #f5f3ef !important;
-  font-family: 'Basement Grotesque Norm', 'Arial Black', sans-serif !important;
+  font-family: var(--font-display) !important;
   font-size: 32px !important;
   font-weight: 800 !important;
   letter-spacing: -0.04em;
@@ -2629,7 +2629,7 @@
 .section-display-heading {
   margin: 0;
   color: #f5f3ef !important;
-  font-family: 'Basement Grotesque Norm', 'Arial Black', sans-serif !important;
+  font-family: var(--font-display) !important;
   font-size: 48px !important;
   font-weight: 900 !important;
   letter-spacing: -0.06em;
@@ -2901,7 +2901,7 @@
 
 .photography-planes-heading strong {
   color: #f5f3ef;
-  font-family: 'Basement Grotesque Norm', 'Arial Black', sans-serif;
+  font-family: var(--font-display);
   font-size: 28px;
   font-style: normal;
   font-weight: 800;
@@ -3309,7 +3309,7 @@
 .photography-gallery-content h2 {
   margin: 0;
   color: #f5f3ef !important;
-  font-family: 'Basement Grotesque Norm', 'Arial Black', sans-serif !important;
+  font-family: var(--font-display) !important;
   font-size: 32px !important;
   font-weight: 800 !important;
   letter-spacing: -0.04em;

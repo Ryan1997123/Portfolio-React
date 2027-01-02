@@ -1,0 +1,372 @@
+{
+  "slug": "gaming-gear",
+  "kicker": "Gaming gear app",
+  "title": "Follow where people tap.",
+  "intro": "A shopping app for gaming gear. I designed it for my Google UX certificate, from the research to the finished screens.",
+  "meta": [
+    {
+      "label": "My role",
+      "value": "Research, product design"
+    },
+    {
+      "label": "Team",
+      "value": "Just me"
+    },
+    {
+      "label": "Stage",
+      "value": "Concept, tested prototype"
+    },
+    {
+      "label": "Time",
+      "value": "Eight weeks"
+    }
+  ],
+  "hero": {
+    "src": "images/projects/gaming-gear/hero.webp",
+    "width": 2192,
+    "height": 1200,
+    "alt": "Four screens from the gaming gear app: sign in, home, a category list and a product page."
+  },
+  "stats": [
+    {
+      "value": "11",
+      "label": "people tested the prototype"
+    },
+    {
+      "value": "5 of 5",
+      "label": "people I watched closely tapped a category first"
+    },
+    {
+      "value": "4",
+      "label": "stores compared"
+    },
+    {
+      "value": "8 weeks",
+      "label": "from research to finished screens"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "The background",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "People told me that buying one piece of gaming gear means checking several websites. They compared specs on the brand’s own site, then Amazon, then Newegg. Forums had advice, but too much of it."
+          ]
+        }
+      ],
+      "index": "Background",
+      "id": "the-background"
+    },
+    {
+      "heading": "The research",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "I wrote a research plan around five questions. Then I compared four stores that sell gaming gear: GameStop, Newegg, Razer and Amazon."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/gaming-gear/01-research-questions.webp",
+              "width": 2192,
+              "height": 580,
+              "alt": "The five questions in the research plan."
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/gaming-gear/02-store-comparison.webp",
+              "width": 2192,
+              "height": 884,
+              "alt": "A table comparing four stores that sell gaming gear: GameStop, Newegg, Razer and Amazon.",
+              "dense": true
+            }
+          ]
+        }
+      ],
+      "index": "The research",
+      "id": "the-research"
+    },
+    {
+      "heading": "Who it’s for",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "Two kinds of shopper came out of the research. They know different amounts about gear, but they have the same problem: finding the right thing takes too long."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/gaming-gear/03-samantha-34.webp",
+              "width": 1072,
+              "height": 944,
+              "alt": "Persona: Samantha, 34."
+            },
+            {
+              "src": "images/projects/gaming-gear/04-jake-28.webp",
+              "width": 1072,
+              "height": 944,
+              "alt": "Persona: Jake, 28."
+            }
+          ]
+        }
+      ],
+      "index": "Who it’s for",
+      "id": "who-its-for"
+    },
+    {
+      "heading": "Their journeys",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "I mapped how each of them buys something and how every step feels. Both get stuck at the second step, when they have to narrow things down. The finished app gives that moment a filter page and four clear categories."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/gaming-gear/05-samantha-buys-gear-for-herself-and-her-s.webp",
+              "width": 2192,
+              "height": 700,
+              "alt": "Journey map: Samantha buys gear for herself and her son.",
+              "dense": true
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/gaming-gear/06-jake-upgrades-his-streaming-setup.webp",
+              "width": 2192,
+              "height": 700,
+              "alt": "Journey map: Jake upgrades his streaming setup.",
+              "dense": true,
+              "caption": {
+                "text": "Under each step is how it feels, then one idea from my map for making it better."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Their journeys",
+      "id": "their-journeys"
+    },
+    {
+      "heading": "The map",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "One of the first things I made was a map of the app. Everything starts from the home page, and the longer lists sit one level below."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/gaming-gear/07-app-map.webp",
+              "width": 2192,
+              "height": 1384,
+              "alt": "A map of the gaming gear app, with everything starting from the home page.",
+              "dense": true
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. One tap from home",
+              "text": "Search, categories, profile, favorites and the cart."
+            },
+            {
+              "title": "2. Two ways to a product",
+              "text": "Search for it, or pick a category and then sort or filter."
+            },
+            {
+              "title": "3. Sign out comes last",
+              "text": "It’s the sixth option under Profile. Some people had trouble finding it later."
+            }
+          ]
+        }
+      ],
+      "index": "The map",
+      "id": "the-map"
+    },
+    {
+      "heading": "The test",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "I built a rough prototype and tested it with 11 people in Maze. The tasks included creating an account, finding a gaming PC to buy and signing out.",
+            "I took close notes on five of those sessions. All five people started by tapping a category on the home screen, but in my prototype the PC only opened from search. Three of them got there with difficulty, and one never finished."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/gaming-gear/08-rough-prototype.webp",
+              "width": 2192,
+              "height": 1320,
+              "alt": "Three screens from the rough prototype with numbered markers showing where people tapped and where I expected them.",
+              "dense": true
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. Where people tapped",
+              "text": "The category cards, which didn’t lead anywhere yet."
+            },
+            {
+              "title": "2. Where I expected them",
+              "text": "Search, in the menu at the bottom."
+            },
+            {
+              "title": "3. What they needed",
+              "text": "The PC, ready to add to the cart."
+            }
+          ]
+        }
+      ],
+      "index": "The test",
+      "id": "the-test"
+    },
+    {
+      "heading": "The change",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "I followed what people did. In the finished version, tapping “Computers & Tablets” opens a list of products, and the laptop is one tap away. Search is still there for anyone who knows what they want, and it moved to the top of the home screen."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/gaming-gear/09-finished-flow.webp",
+              "width": 2192,
+              "height": 1320,
+              "alt": "Three screens from the finished app: pick a category, narrow it down and add to cart.",
+              "dense": true
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. Pick a category",
+              "text": "The first thing people reached for now works."
+            },
+            {
+              "title": "2. Narrow it down",
+              "text": "Sort the list or filter it."
+            },
+            {
+              "title": "3. Add to cart",
+              "text": "Price, rating and key specs are all on one page."
+            }
+          ]
+        }
+      ],
+      "index": "The change",
+      "id": "the-change"
+    },
+    {
+      "heading": "A closer look",
+      "blocks": [
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/gaming-gear/10-filters.webp",
+              "width": 1072,
+              "height": 1040,
+              "alt": "Filters for both shoppers. Samantha can set a price range. Jake can go straight to a brand.",
+              "caption": {
+                "title": "Filters for both shoppers",
+                "text": "Samantha can set a price range. Jake can go straight to a brand."
+              }
+            },
+            {
+              "src": "images/projects/gaming-gear/11-payment.webp",
+              "width": 1072,
+              "height": 1040,
+              "alt": "Pay the way you already do. Cards, Google Pay, Apple Pay and PayPal.",
+              "caption": {
+                "title": "Pay the way you already do",
+                "text": "Cards, Google Pay, Apple Pay and PayPal."
+              }
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/gaming-gear/12-website.webp",
+              "width": 2192,
+              "height": 1200,
+              "alt": "A website to match. The same categories, with more room to browse.",
+              "caption": {
+                "title": "A website to match",
+                "text": "The same categories, with more room to browse."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Closer look",
+      "id": "a-closer-look"
+    },
+    {
+      "heading": "What I’d do next",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "Signing out was harder than I expected. In two of the five sessions, people struggled to find it, so I’d make it easier to spot and test it again.",
+            "I’d also like to add personal suggestions and reviews from other gamers, so people can decide without leaving the app."
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Try the prototype",
+          "href": "https://www.figma.com/proto/Bz4oEeHtncEKH4F3dP8z5Z/Google-UX?page-id=33%3A61&node-id=158-1867&scaling=scale-down&content-scaling=fixed&starting-point-node-id=158%3A1867"
+        }
+      ],
+      "index": "What’s next",
+      "id": "what-id-do-next"
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "slug": "infusion-locator",
+  "kicker": "Infusion locator, IMAAVY",
+  "title": "Put the map beside the list.",
+  "intro": "A search tool that helps people taking IMAAVY find a place to get their infusion, on a computer or a phone.",
+  "meta": [
+    {
+      "label": "My role",
+      "value": "Product design, main content"
+    },
+    {
+      "label": "Client",
+      "value": "Johnson & Johnson"
+    },
+    {
+      "label": "Design team",
+      "value": "Me and one other"
+    },
+    {
+      "label": "Year",
+      "value": "2025"
+    }
+  ],
+  "hero": {
+    "src": "images/projects/infusion-locator/hero.webp",
+    "width": 2192,
+    "height": 1200,
+    "alt": "The infusion locator on desktop, with a list beside a map, and the same tool on a phone."
+  },
+  "stats": [
+    {
+      "value": "2 weeks",
+      "label": "between one infusion and the next"
+    },
+    {
+      "value": "4",
+      "label": "kinds of center, each with its own color"
+    },
+    {
+      "value": "3",
+      "label": "filters up front: distance, place and center type"
+    },
+    {
+      "value": "1 tap",
+      "label": "to switch from map to list on a phone"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "The background",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "IMAAVY treats generalized myasthenia gravis, a rare disease that weakens the muscles. It’s given through an IV every two weeks, so people need somewhere they can get to again and again.",
+            "That could be a doctor’s office, an infusion center, a hospital or a service that comes to their home."
+          ]
+        }
+      ],
+      "index": "Background",
+      "id": "the-background"
+    },
+    {
+      "heading": "The conflict",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "People have two questions at once. A list answers the first one well: is this center open, what kind is it, and what’s the number? A map answers the second: how close is it to me?",
+            "Show only one, and people have to keep the other in their head. And a phone doesn’t have room for both."
+          ]
+        }
+      ],
+      "index": "Conflict",
+      "id": "the-conflict"
+    },
+    {
+      "heading": "The decision",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "I designed the main content, with one other designer on the project. I put the two side by side: the list on the left and the map on the right, with the same number and color for each center in both. You can spot a pin on the map and find its details in the list right away."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/infusion-locator/01-layout-annotated.webp",
+              "width": 2192,
+              "height": 1400,
+              "alt": "The results page with three numbered markers: the search row, the matching numbers in the list and on the map, and the color key.",
+              "dense": true
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. Search",
+              "text": "Distance, ZIP code and type of center come first."
+            },
+            {
+              "title": "2. Match",
+              "text": "Each center has the same number in the list and on the map."
+            },
+            {
+              "title": "3. Type",
+              "text": "Pin colors show the kind of center."
+            }
+          ]
+        }
+      ],
+      "index": "Decision",
+      "id": "the-decision"
+    },
+    {
+      "heading": "A closer look",
+      "blocks": [
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/infusion-locator/02-start.webp",
+              "width": 2192,
+              "height": 1080,
+              "alt": "Start with one search. Pick a distance, type a city or ZIP code, and choose the kinds of center you want.",
+              "caption": {
+                "title": "Start with one search",
+                "text": "Pick a distance, type a city or ZIP code, and choose the kinds of center you want."
+              }
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/infusion-locator/03-result.webp",
+              "width": 1072,
+              "height": 1040,
+              "alt": "Ready to call or go. Distance, directions and a phone number come first. “More information” opens the rest.",
+              "caption": {
+                "title": "Ready to call or go",
+                "text": "Distance, directions and a phone number come first. “More information” opens the rest."
+              }
+            },
+            {
+              "src": "images/projects/infusion-locator/04-map-and-key.webp",
+              "width": 1072,
+              "height": 1040,
+              "alt": "Four kinds of center. The key sits right above the map, so the colors make sense at a glance.",
+              "caption": {
+                "title": "Four kinds of center",
+                "text": "The key sits right above the map, so the colors make sense at a glance."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Closer look",
+      "id": "a-closer-look"
+    },
+    {
+      "heading": "On a phone",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "A phone is too narrow for both, so the map and the list become two views. “View Map” and “View List” sit in the same spot, so one tap switches over. The pins keep the same numbers and colors."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/infusion-locator/05-phone.webp",
+              "width": 2192,
+              "height": 1280,
+              "alt": "Three phone screens: the search form, the results list and the results map."
+            }
+          ]
+        }
+      ],
+      "index": "On a phone",
+      "id": "on-a-phone"
+    },
+    {
+      "heading": "The resolution",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "The locator is live on imaavy.com. People can search by city or ZIP code, see the list and the map side by side, and call a center or get directions right from the results.",
+            "The center names and addresses in these screens are placeholders."
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Visit the live page",
+          "href": "https://www.imaavy.com/find-an-infusion-center/"
+        }
+      ],
+      "index": "Resolution",
+      "id": "the-resolution"
+    }
+  ]
+}
