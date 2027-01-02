@@ -331,7 +331,8 @@
 }
 
 @media (min-width: 900px) {
-  .work-featured-caption .project-note {
+  .work-featured-caption .project-note,
+  .work-featured-caption > p:not(.project-note) {
     white-space: nowrap;
   }
 }
