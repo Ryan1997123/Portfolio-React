@@ -85,6 +85,13 @@ for (const route of SEO_ROUTES) {
   await writeFile(outputPath, pageHtml);
 }
 
+const notFoundMetadata = getPageMetadata("/not-found");
+const notFoundHtml = render("/not-found");
+const notFoundPage = template
+  .replace(seoBlockPattern, renderSeoHead(notFoundMetadata))
+  .replace(rootElement, `<div id="root">${notFoundHtml}</div>`);
+await writeFile(path.join(outputDirectory, "404.html"), notFoundPage);
+
 const lastModified = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
