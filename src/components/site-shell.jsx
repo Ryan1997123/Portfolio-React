@@ -1,6 +1,8 @@
 import { List, X } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { motion, useReducedMotion } from "motion/react";
+import { EASE } from "./motion";
 import contact from "../data/site/contact.json";
 import "./site-shell.css";
 
@@ -15,6 +17,7 @@ export function SiteShell({ children, showFooter = true }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
   const location = useLocation();
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     setMenuOpen(false);
@@ -66,7 +69,18 @@ export function SiteShell({ children, showFooter = true }) {
                 className={({ isActive }) => `site-navigation-link${isActive ? " is-active" : ""}`}
                 onClick={() => setMenuOpen(false)}
               >
-                {label}
+                {({ isActive }) => (
+                  <>
+                    {label}
+                    {isActive && (
+                      <motion.span
+                        className="site-navigation-line"
+                        layoutId={reduced ? undefined : "site-navigation-line"}
+                        transition={{ duration: 0.35, ease: EASE }}
+                      />
+                    )}
+                  </>
+                )}
               </NavLink>
             ))}
           </nav>

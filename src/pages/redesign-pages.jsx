@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import contact from "../data/site/contact.json";
 import pages from "../data/site/pages.json";
 import { SiteShell } from "../components/site-shell";
+import { CountUp, ImageReveal, Reveal, RiseTitle } from "../components/motion";
 import "./redesign-pages.css";
 
 const imagePath = (src) => `/${src.replace(/^\/+/, "")}`;
@@ -20,23 +21,12 @@ function ContentImage({ image, className = "" }) {
   );
 }
 
-function PageTitle({ lines, className = "" }) {
-  const titleLines = Array.isArray(lines) ? lines : [lines];
-  return (
-    <h1 className={className}>
-      {titleLines.map((line) => (
-        <span key={line}>{line}</span>
-      ))}
-    </h1>
-  );
-}
-
 function StatList({ items, className = "" }) {
   return (
     <dl className={`stat-list ${className}`}>
       {items.map(({ value, label }) => (
         <div className="stat-item" key={`${value}-${label}`}>
-          <dt>{value}</dt>
+          <dt><CountUp value={value} /></dt>
           <dd>{label}</dd>
         </div>
       ))}
@@ -51,7 +41,7 @@ function PageSectionHeading({ children, className = "" }) {
 function ProjectCard({ project, className = "" }) {
   return (
     <Link className={`project-card ${className}`} to={`/work/${project.slug}`}>
-      <ContentImage image={project.image} />
+      <ImageReveal><ContentImage image={project.image} /></ImageReveal>
       <h3>{project.name}</h3>
       <p>{project.text}</p>
       {project.note && <p className="project-note">{project.note}</p>}
@@ -63,7 +53,7 @@ function EditorialSection({ heading, children, className = "" }) {
   return (
     <section className={`editorial-section ${className}`}>
       <PageSectionHeading>{heading}</PageSectionHeading>
-      <div className="editorial-content">{children}</div>
+      <Reveal className="editorial-content">{children}</Reveal>
     </section>
   );
 }
@@ -89,7 +79,7 @@ export function HomePage() {
     <SiteShell>
       <div className="page-container home-page">
         <header className="home-intro">
-          <PageTitle lines={home.title} className="home-title" />
+          <RiseTitle lines={home.title} className="home-title" />
           <p className="page-intro-copy">{home.intro}</p>
         </header>
 
@@ -102,7 +92,7 @@ export function HomePage() {
               key={project.slug}
               to={`/work/${project.slug}`}
             >
-              <ContentImage image={project.image} className="home-featured-image" />
+              <ImageReveal><ContentImage image={project.image} className="home-featured-image" /></ImageReveal>
               <div className="home-featured-copy">
                 <h2>{project.headline}</h2>
                 <p>{project.body}</p>
@@ -166,13 +156,13 @@ export function WorkPage() {
     <SiteShell>
       <div className="page-container work-page">
         <header className="page-heading-block">
-          <PageTitle lines={work.title} className="page-title" />
+          <RiseTitle lines={work.title} className="page-title" />
           <p className="page-intro-copy">{work.intro}</p>
         </header>
 
         <section className="work-featured" aria-label={work.featured.name}>
           <Link className="work-featured-main" to={`/work/${work.featured.slug}`}>
-            <ContentImage image={work.featured.image} className="work-featured-image" />
+            <ImageReveal><ContentImage image={work.featured.image} className="work-featured-image" /></ImageReveal>
             <div className="work-featured-caption">
               <h2>{work.featured.name}</h2>
               <p>{work.featured.text}</p>
@@ -215,7 +205,7 @@ export function AboutPage() {
     <SiteShell>
       <div className="page-container about-page">
         <header className="page-heading-block about-heading">
-          <PageTitle lines={about.title} className="project-title" />
+          <RiseTitle lines={about.title} className="project-title" />
         </header>
 
         <section className="about-intro-grid">
@@ -280,7 +270,7 @@ export function ResumePage() {
       <div className="page-container resume-page">
         <header className="resume-heading">
           <div className="page-heading-block">
-            <PageTitle lines={resume.title} className="page-title" />
+            <RiseTitle lines={resume.title} className="page-title" />
             <p className="page-intro-copy">{resume.intro}</p>
             <div className="resume-contact-links">
               <span>{contact.location}</span>
@@ -358,7 +348,7 @@ export function ContactPage() {
       <div className="page-container contact-page">
         <section className="contact-intro">
           <div>
-            <PageTitle lines={page.title} className="page-title" />
+            <RiseTitle lines={page.title} className="page-title" />
             <p className="page-intro-copy">{page.intro}</p>
             <a className="contact-email" href={`mailto:${page.email}`}>{page.email}</a>
           </div>

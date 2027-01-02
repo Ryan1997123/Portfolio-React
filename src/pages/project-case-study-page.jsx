@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import contact from "../data/site/contact.json";
 import { SiteShell } from "../components/site-shell";
+import { motion, useReducedMotion } from "motion/react";
+import { CountUp, EASE, Reveal, RiseTitle } from "../components/motion";
 import "./project-case-study-page.css";
 
 const projectFiles = import.meta.glob("../data/site/projects/*.json", {
@@ -34,7 +36,7 @@ function ProjectStats({ items }) {
     <dl className="project-stats">
       {items.map(({ value, label }) => (
         <div key={`${value}-${label}`}>
-          <dt>{value}</dt>
+          <dt><CountUp value={value} /></dt>
           <dd>{label}</dd>
         </div>
       ))}
@@ -42,7 +44,8 @@ function ProjectStats({ items }) {
   );
 }
 
-function ProjectIndexLinks({ items, activeId }) {
+function ProjectIndexLinks({ items, activeId, lineId }) {
+  const reduced = useReducedMotion();
   return (
     <nav aria-label="Project sections">
       {items.map(({ id, index }) => (
@@ -53,6 +56,13 @@ function ProjectIndexLinks({ items, activeId }) {
           aria-current={id === activeId ? "location" : undefined}
         >
           {index}
+          {id === activeId && (
+            <motion.span
+              className="project-index-line"
+              layoutId={reduced ? undefined : lineId}
+              transition={{ duration: 0.3, ease: EASE }}
+            />
+          )}
         </a>
       ))}
     </nav>
@@ -65,8 +75,19 @@ function ProjectIndex({ sections }) {
 
   useEffect(() => {
     if (!items.length) return undefined;
+    const targets = items
+      .map(({ id }) => document.getElementById(id))
+      .filter(Boolean);
+    // The last section can be too short to reach the highlight area.
+    const markLastSection = () => {
+      const last = targets.at(-1);
+      if (!last || last.getBoundingClientRect().bottom > window.innerHeight) return false;
+      setActiveId(last.id);
+      return true;
+    };
     const observer = new IntersectionObserver(
       (entries) => {
+        if (markLastSection()) return;
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((first, second) => first.boundingClientRect.top - second.boundingClientRect.top);
@@ -74,11 +95,12 @@ function ProjectIndex({ sections }) {
       },
       { rootMargin: "-18% 0px -68% 0px", threshold: 0 },
     );
-    const targets = items
-      .map(({ id }) => document.getElementById(id))
-      .filter(Boolean);
     targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
+    window.addEventListener("scroll", markLastSection, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", markLastSection);
+    };
   }, [sections]);
 
   if (!items.length) return null;
@@ -86,11 +108,11 @@ function ProjectIndex({ sections }) {
   return (
     <>
       <aside className="project-side-index">
-        <ProjectIndexLinks items={items} activeId={activeId} />
+        <ProjectIndexLinks items={items} activeId={activeId} lineId="side-index-line" />
       </aside>
       <details className="project-mobile-index">
         <summary>On this page</summary>
-        <ProjectIndexLinks items={items} activeId={activeId} />
+        <ProjectIndexLinks items={items} activeId={activeId} lineId="menu-index-line" />
       </details>
     </>
   );
@@ -212,7 +234,9 @@ function ProjectSection({ section }) {
       <h2>{section.heading}</h2>
       <div className="project-section-blocks">
         {section.blocks.map((block, index) => (
-          <ProjectBlock block={block} key={`${section.id}-${block.type}-${index}`} />
+          <Reveal key={`${section.id}-${block.type}-${index}`}>
+            <ProjectBlock block={block} />
+          </Reveal>
         ))}
       </div>
     </section>
@@ -241,7 +265,7 @@ export function ProjectCaseStudyPage() {
       <article className="project-page site-container">
         <header className="project-header">
           <p className="project-kicker">{project.kicker}</p>
-          <h1>{project.title}</h1>
+          <RiseTitle lines={project.title} />
           {project.intro && <p className="project-intro">{project.intro}</p>}
           <dl className="project-meta">
             {project.meta.slice(0, 4).map(({ label, value }) => (

@@ -116,7 +116,6 @@
 
 .project-side-index a.is-active,
 .project-mobile-index a.is-active {
-  border-left: 2px solid var(--ink);
   color: var(--ink);
   font-weight: 600;
 }

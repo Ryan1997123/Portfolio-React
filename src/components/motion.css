@@ -1,0 +1,36 @@
+h1 > .rise-line { display: block; }
+h1 > .rise-line > span { display: inline; }
+/* Extra space keeps letters like g and y from being cut off by the mask. */
+h1 > .rise-line .rise-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+h1 > .rise-line .rise-word { display: inline-block; }
+
+.image-reveal, .image-reveal > span { display: block; }
+
+/* The hidden copy holds the final width, so nothing shifts while the number counts. */
+.count-up { position: relative; display: inline-block; font-variant-numeric: tabular-nums; }
+.count-up-size { opacity: 0; }
+.count-up-value { position: absolute; inset: 0 auto auto 0; white-space: nowrap; }
+
+.site-navigation-link { position: relative; }
+.site-navigation-line { position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; background: var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise-word { animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--rise-index) * 45ms); }
+
+  .button-primary { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  .button-primary:active { transform: scale(0.97); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card .image-reveal,
+  .home-featured-project .image-reveal,
+  .work-featured-main .image-reveal { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .project-card:hover .image-reveal,
+  .home-featured-project:hover .image-reveal,
+  .work-featured-main:hover .image-reveal { transform: translateY(-6px); }
+}
+
+@keyframes rise-in { from { transform: translateY(110%); } to { transform: translateY(0); } }
+
+.project-side-index a, .project-mobile-index a { position: relative; }
+.project-index-line { position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: var(--ink); }
