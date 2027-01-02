@@ -180,7 +180,13 @@ export function WorkPage() {
 
         <section className="work-featured" aria-label={work.featured.name}>
           <ProjectLink className="work-featured-main" slug={work.featured.slug}>
-            <ImageReveal><ContentImage image={work.featured.image} className="work-featured-image" /></ImageReveal>
+            <ImageReveal>
+              {/* Phones get the taller picture from Home, so nothing is cut off. */}
+              <picture>
+                <source media="(max-width: 639px)" srcSet="/images/home/icotyde.webp" />
+                <ContentImage image={work.featured.image} className="work-featured-image" />
+              </picture>
+            </ImageReveal>
             <div className="work-featured-caption">
               <h2>{work.featured.name}</h2>
               <p>{work.featured.text}</p>
