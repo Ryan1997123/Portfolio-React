@@ -6,6 +6,7 @@ import { CountUp, ImageReveal, Reveal, RiseTitle } from "../components/motion";
 import { ProjectLink } from "../components/project-link";
 import { DriftFigure, ProjectStack } from "../components/project-stack";
 import { Portrait } from "../components/portrait";
+import { HomeShapes } from "../components/home-shapes";
 import "./redesign-pages.css";
 
 // These match the backgrounds of the project images.
@@ -90,9 +91,12 @@ export function HomePage() {
   return (
     <SiteShell>
       <div className="page-container home-page">
-        <header className="home-intro">
-          <RiseTitle lines={home.title} className="home-title" />
-          <p className="page-intro-copy">{home.intro}</p>
+        <header className="home-intro home-hero">
+          <div>
+            <RiseTitle lines={home.title} className="home-title" />
+            <p className="page-intro-copy">{home.intro}</p>
+          </div>
+          <HomeShapes />
         </header>
 
         <StatList items={home.stats} className="home-stats" />
