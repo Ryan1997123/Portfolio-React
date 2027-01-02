@@ -197,3 +197,23 @@
     animation: none;
   }
 }
+/* The clicked project image grows into the main image on the project page. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(project-image) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(project-image),
+::view-transition-new(project-image) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+::view-transition-group(site-header) {
+  z-index: 1;
+}

@@ -206,38 +206,21 @@
           ]
         },
         {
-          "type": "images",
-          "columns": 1,
-          "items": [
-            {
-              "src": "images/projects/secure-file-transfer/06-settings-before.webp",
-              "width": 2192,
-              "height": 1320,
-              "alt": "Before. Every setting in one long list.",
-              "dense": true,
-              "caption": {
-                "title": "Before",
-                "text": "Every setting in one long list."
-              }
-            }
-          ]
-        },
-        {
-          "type": "images",
-          "columns": 1,
-          "items": [
-            {
-              "src": "images/projects/secure-file-transfer/07-settings-after.webp",
-              "width": 2192,
-              "height": 1320,
-              "alt": "After. Four groups, sorted by what each setting is for.",
-              "dense": true,
-              "caption": {
-                "title": "After",
-                "text": "Four groups, sorted by what each setting is for."
-              }
-            }
-          ]
+          "type": "compare",
+          "before": {
+            "src": "images/projects/secure-file-transfer/06-settings-before.webp",
+            "width": 2192,
+            "height": 1320,
+            "alt": "The old settings page, with every setting in one long list.",
+            "text": "Every setting in one long list."
+          },
+          "after": {
+            "src": "images/projects/secure-file-transfer/07-settings-after.webp",
+            "width": 2192,
+            "height": 1320,
+            "alt": "The new settings page, with settings sorted into four groups.",
+            "text": "Four groups, sorted by what each setting is for."
+          }
         }
       ],
       "index": "Updates",

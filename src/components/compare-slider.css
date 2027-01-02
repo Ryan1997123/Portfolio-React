@@ -1,0 +1,88 @@
+.compare { margin: 0; }
+
+.compare-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  user-select: none;
+}
+
+.compare-frame img { display: block; width: 100%; height: auto; }
+
+.compare-frame .compare-before {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(0 calc(100% - var(--position)) 0 0);
+}
+
+.compare-label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 5px 14px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.compare-label-after { right: 16px; left: auto; }
+
+.compare-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--position);
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--ink);
+}
+
+.compare-line svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: content-box;
+  padding: 11px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  transform: translate(-50%, -50%);
+}
+
+/* The real control covers the whole image, so you can drag from anywhere. */
+.compare-frame input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.compare-frame:focus-within:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+.compare figcaption {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.compare figcaption strong { display: block; color: var(--ink); font-size: 20px; font-weight: 600; }
+
+@media (max-width: 639px) {
+  .compare-label { top: 10px; left: 10px; padding: 3px 11px; font-size: 15px; }
+  .compare-label-after { right: 10px; left: auto; }
+  .compare-line svg { padding: 7px; }
+}

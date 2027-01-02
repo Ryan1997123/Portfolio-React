@@ -3,13 +3,9 @@ import { lazy, Suspense, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { AboutPage, ContactPage, HomePage, ResumePage, WorkPage } from './pages/redesign-pages'
 import { NotFoundPage } from './pages/redesign-pages'
+import { ProjectCaseStudyPage } from './pages/project-case-study-page'
 import { Analytics } from '@vercel/analytics/react'
 
-const LazyCaseStudyPage = lazy(() =>
-  import('./pages/project-case-study-page').then(({ ProjectCaseStudyPage }) => ({
-    default: ProjectCaseStudyPage,
-  })),
-)
 const LazyPhotographyPage = lazy(() =>
   import('./pages/photography-page').then(({ PhotographyPage }) => ({
     default: PhotographyPage,
@@ -27,7 +23,7 @@ function ScrollToTop() {
 
 export function AppRoutes({
   AboutPageComponent = AboutPage,
-  CaseStudyPageComponent = LazyCaseStudyPage,
+  CaseStudyPageComponent = ProjectCaseStudyPage,
   PhotographyPageComponent = LazyPhotographyPage,
 }) {
   return (

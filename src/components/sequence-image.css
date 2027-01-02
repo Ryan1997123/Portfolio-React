@@ -1,0 +1,6 @@
+.sequence { position: relative; overflow: hidden; border-radius: 4px; }
+.sequence img { display: block; width: 100%; height: auto; }
+.sequence-layers { position: absolute; inset: 0; visibility: hidden; }
+.sequence.is-waiting .sequence-layers { visibility: visible; }
+.sequence-layers img { position: absolute; inset: 0; height: 100%; }
+.sequence-layers .sequence-step { opacity: 0; }

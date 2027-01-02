@@ -4,6 +4,8 @@ import contact from "../data/site/contact.json";
 import { SiteShell } from "../components/site-shell";
 import { motion, useReducedMotion } from "motion/react";
 import { CountUp, EASE, ImageReveal, Reveal, RiseTitle } from "../components/motion";
+import { CompareSlider } from "../components/compare-slider";
+import { SequenceImage } from "../components/sequence-image";
 import "./project-case-study-page.css";
 
 const projectFiles = import.meta.glob("../data/site/projects/*.json", {
@@ -133,7 +135,11 @@ function ProjectImages({ block }) {
         <figure key={item.src}>
           {item.dense ? (
             <div className="project-dense-image" role="region" tabIndex={0} aria-label={`Scrollable image: ${item.alt}`}>
-              <ImageReveal><ProjectImage image={item} /></ImageReveal>
+              {item.sequence ? (
+                <SequenceImage image={item} sequence={item.sequence} />
+              ) : (
+                <ImageReveal><ProjectImage image={item} /></ImageReveal>
+              )}
             </div>
           ) : (
             <ImageReveal><ProjectImage image={item} /></ImageReveal>
@@ -213,6 +219,8 @@ function ProjectBlock({ block }) {
       return <ProjectText paragraphs={block.paragraphs} />;
     case "images":
       return <ProjectImages block={block} />;
+    case "compare":
+      return <CompareSlider before={block.before} after={block.after} />;
     case "steps":
       return <ProjectSteps items={block.items} />;
     case "stats":

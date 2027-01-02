@@ -92,7 +92,70 @@
               "width": 2192,
               "height": 1278,
               "alt": "The axial involvement section with three numbered markers: the body figure, the headline and the cards.",
-              "dense": true
+              "dense": true,
+              "sequence": {
+                "start": "images/projects/tremfya-unmet-need/01-layout-start.webp",
+                "steps": [
+                  {
+                    "area": [
+                      10.5,
+                      67.5,
+                      44.5,
+                      9.6
+                    ],
+                    "duration": 1.1,
+                    "wipe": true
+                  },
+                  {
+                    "area": [
+                      8.2,
+                      8.9,
+                      74.9,
+                      33.9
+                    ]
+                  },
+                  {
+                    "area": [
+                      25.4,
+                      36,
+                      43.5,
+                      37.4
+                    ]
+                  },
+                  {
+                    "area": [
+                      27.6,
+                      9.9,
+                      43.5,
+                      64.4
+                    ]
+                  },
+                  {
+                    "area": [
+                      57.3,
+                      36,
+                      13.8,
+                      38.7
+                    ]
+                  },
+                  {
+                    "area": [
+                      57.3,
+                      9.9,
+                      6,
+                      64.4
+                    ]
+                  },
+                  {
+                    "area": [
+                      88,
+                      36,
+                      6,
+                      38.7
+                    ]
+                  }
+                ]
+              }
             }
           ]
         },

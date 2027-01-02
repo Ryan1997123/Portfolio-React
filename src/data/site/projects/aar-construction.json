@@ -460,6 +460,21 @@
           ]
         },
         {
+          "type": "compare",
+          "before": {
+            "src": "images/projects/aar-construction/21-before.webp",
+            "width": 1440,
+            "height": 810,
+            "alt": "The top of the old AAR homepage."
+          },
+          "after": {
+            "src": "images/projects/aar-construction/22-after.webp",
+            "width": 1440,
+            "height": 810,
+            "alt": "The top of the new AAR homepage."
+          }
+        },
+        {
           "type": "button",
           "label": "Visit the live site",
           "href": "https://www.aarconstructioncorp.com/"

@@ -3,6 +3,7 @@ import contact from "../data/site/contact.json";
 import pages from "../data/site/pages.json";
 import { SiteShell } from "../components/site-shell";
 import { CountUp, ImageReveal, Reveal, RiseTitle } from "../components/motion";
+import { ProjectLink } from "../components/project-link";
 import { Portrait } from "../components/portrait";
 import "./redesign-pages.css";
 
@@ -41,12 +42,12 @@ function PageSectionHeading({ children, className = "" }) {
 
 function ProjectCard({ project, className = "" }) {
   return (
-    <Link className={`project-card ${className}`} to={`/work/${project.slug}`}>
+    <ProjectLink className={`project-card ${className}`} slug={project.slug}>
       <ImageReveal><ContentImage image={project.image} /></ImageReveal>
       <h3>{project.name}</h3>
       <p>{project.text}</p>
       {project.note && <p className="project-note">{project.note}</p>}
-    </Link>
+    </ProjectLink>
   );
 }
 
@@ -88,11 +89,11 @@ export function HomePage() {
 
         <section className="home-featured-list" aria-label="Featured projects">
           {home.featured.map((project) => (
-            <Link
+            <ProjectLink
               className="home-featured-project"
               data-home-featured={project.slug}
               key={project.slug}
-              to={`/work/${project.slug}`}
+              slug={project.slug}
             >
               <ImageReveal><ContentImage image={project.image} className="home-featured-image" /></ImageReveal>
               <div className="home-featured-copy">
@@ -104,7 +105,7 @@ export function HomePage() {
                   <span className="text-link">{project.linkLabel}</span>
                 </div>
               </div>
-            </Link>
+            </ProjectLink>
           ))}
         </section>
 
@@ -163,14 +164,14 @@ export function WorkPage() {
         </header>
 
         <section className="work-featured" aria-label={work.featured.name}>
-          <Link className="work-featured-main" to={`/work/${work.featured.slug}`}>
+          <ProjectLink className="work-featured-main" slug={work.featured.slug}>
             <ImageReveal><ContentImage image={work.featured.image} className="work-featured-image" /></ImageReveal>
             <div className="work-featured-caption">
               <h2>{work.featured.name}</h2>
               <p>{work.featured.text}</p>
               <p className="project-note">{work.featured.note}</p>
             </div>
-          </Link>
+          </ProjectLink>
           <div className="work-featured-aside">
             <StatList items={work.featured.stats} />
             <a className="button-primary" href={work.featured.button.href} target="_blank" rel="noreferrer">
