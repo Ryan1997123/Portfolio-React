@@ -8,16 +8,39 @@
   pointer-events: none;
 }
 
-.project-cursor span {
+.project-cursor-label {
   position: absolute;
-  padding: 11px 20px;
+  overflow: hidden;
+  width: 184px;
   border-radius: 24px;
   background: var(--ink);
   color: #fff;
+}
+
+.project-cursor-track {
+  display: flex;
+  width: max-content;
+}
+
+.project-cursor-track span {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 0 11px 16px;
   font-size: 17px;
   font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
+}
+
+/* The dot between repeats. */
+.project-cursor-track span::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .has-project-cursor,

@@ -1,11 +1,14 @@
 import { animate, motion, useMotionValue, useSpring } from "motion/react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import "./project-cursor.css";
 
+const TEXT = "Read case study";
+const SPEED = 70; // How fast the text scrolls, in pixels per second.
+const COPIES = 3; // Enough repeats to fill the label with no gap.
 const FOLLOW = { stiffness: 1100, damping: 62, mass: 0.6 };
 
 /**
- * Swaps the mouse cursor for a "Read case study" label while it's over a project image.
+ * Swaps the mouse cursor for a label with scrolling text while it's over a project image.
  * Mouse only. Touch, keyboard and reduced motion keep the normal behavior.
  */
 export function ProjectCursor() {
@@ -15,6 +18,8 @@ export function ProjectCursor() {
   const y = useSpring(pointerY, FOLLOW);
   const scale = useMotionValue(0.5);
   const opacity = useMotionValue(0);
+  const tickerX = useMotionValue(0);
+  const copyRef = useRef(null);
 
   useEffect(() => {
     const allowed = window.matchMedia(
@@ -23,6 +28,14 @@ export function ProjectCursor() {
     const mouse = { x: -1, y: -1 };
     let current = null;
     let controls = [];
+    let ticker;
+
+    const startTicker = () => {
+      const width = copyRef.current.offsetWidth;
+      ticker?.stop();
+      tickerX.set(0);
+      ticker = animate(tickerX, -width, { duration: width / SPEED, ease: "linear", repeat: Infinity });
+    };
 
     const leave = (instant = false) => {
       if (!current) return;
@@ -30,11 +43,12 @@ export function ProjectCursor() {
       current = null;
       controls.forEach((control) => control.stop());
       if (instant) {
+        ticker?.stop();
         opacity.set(0);
         scale.set(0.5);
       } else {
         controls = [
-          animate(opacity, 0, { duration: 0.12 }),
+          animate(opacity, 0, { duration: 0.12, onComplete: () => ticker?.stop() }),
           animate(scale, 0.5, { duration: 0.16, ease: "easeIn" }),
         ];
       }
@@ -52,6 +66,7 @@ export function ProjectCursor() {
       pointerY.set(mouse.y);
       if (image === current) return;
       if (!current) {
+        startTicker();
         // Start at the mouse, not at the last place the label was.
         [pointerX, x].forEach((value) => value.jump(mouse.x));
         [pointerY, y].forEach((value) => value.jump(mouse.y));
@@ -96,11 +111,17 @@ export function ProjectCursor() {
       document.documentElement.removeEventListener("pointerleave", onLeaveWindow);
       leave(true);
     };
-  }, [opacity, pointerX, pointerY, scale, x, y]);
+  }, [opacity, pointerX, pointerY, scale, tickerX, x, y]);
 
   return (
     <motion.div className="project-cursor" style={{ x, y }} aria-hidden="true">
-      <motion.span style={{ x: "-50%", y: "-50%", scale, opacity }}>Read case study</motion.span>
+      <motion.div className="project-cursor-label" style={{ x: "-50%", y: "-50%", scale, opacity }}>
+        <motion.div className="project-cursor-track" style={{ x: tickerX }}>
+          {Array.from({ length: COPIES }, (_, index) => (
+            <span key={index} ref={index === 0 ? copyRef : undefined}>{TEXT}</span>
+          ))}
+        </motion.div>
+      </motion.div>
     </motion.div>
   );
 }
