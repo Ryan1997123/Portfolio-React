@@ -93,29 +93,42 @@ export function ImageReveal({ delay = 0, children, className = "" }) {
   return <span ref={ref} className={`image-reveal ${className}`}><span>{children}</span></span>;
 }
 
-/** Stats: counts up once. Numbers under 10 stay still, because counting to 3 looks silly. */
-export function CountUp({ value }) {
-  const ref = useRef(null);
-  const match = value.match(/^\d[\d,]*/);
-  const target = match ? Number(match[0].replace(/,/g, "")) : 0;
+const COUNT_TIME = 0.45; // Seconds each number takes, big or small.
+const COUNT_GAP = COUNT_TIME; // Each number starts when the one before it finishes.
 
-  useEffect(() => {
+/**
+ * Stats: every number in a row counts up once, starting from the left.
+ * They all run at a steady pace for the same time. "order" is the place in the row, from 0.
+ */
+export function CountUp({ value, order = 0 }) {
+  const ref = useRef(null);
+  const number = value.match(/^\d[\d,]*/)?.[0];
+
+  useBrowserLayoutEffect(() => {
     const element = ref.current;
-    if (target < 10 || reducedMotion()) return undefined;
-    const show = (number) => {
-      element.textContent = value.replace(match[0], Math.round(number).toLocaleString("en-US"));
+    if (!number || reducedMotion()) return undefined;
+    const target = Number(number.replace(/,/g, ""));
+    const show = (amount) => {
+      element.textContent = value.replace(number, Math.floor(amount).toLocaleString("en-US"));
     };
     let controls;
     show(0);
-    const stop = inView(element, () => {
-      controls = animate(0, target, { duration: 1.2, ease: EASE, onUpdate: show });
-    }, { amount: 0.5 });
+    // The whole row starts together, so the order holds even when it wraps on a phone.
+    const stop = inView(element.closest("dl") ?? element, () => {
+      controls = animate(0, target, {
+        duration: COUNT_TIME,
+        delay: order * COUNT_GAP,
+        ease: "linear",
+        onUpdate: show,
+        onComplete: () => { element.textContent = value; },
+      });
+    }, { amount: 0.4 });
     return () => {
       stop();
       controls?.stop();
       element.textContent = value;
     };
-  }, [value, target]);
+  }, [value, number, order]);
 
   return (
     <span className="count-up">

@@ -36,9 +36,9 @@ function ProjectImage({ image, className = "", priority = false }) {
 function ProjectStats({ items }) {
   return (
     <dl className="project-stats">
-      {items.map(({ value, label }) => (
+      {items.map(({ value, label }, index) => (
         <div key={`${value}-${label}`}>
-          <dt><CountUp value={value} /></dt>
+          <dt><CountUp value={value} order={index} /></dt>
           <dd>{label}</dd>
         </div>
       ))}

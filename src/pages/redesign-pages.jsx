@@ -26,9 +26,9 @@ function ContentImage({ image, className = "" }) {
 function StatList({ items, className = "" }) {
   return (
     <dl className={`stat-list ${className}`}>
-      {items.map(({ value, label }) => (
+      {items.map(({ value, label }, index) => (
         <div className="stat-item" key={`${value}-${label}`}>
-          <dt><CountUp value={value} /></dt>
+          <dt><CountUp value={value} order={index} /></dt>
           <dd>{label}</dd>
         </div>
       ))}

@@ -10,6 +10,11 @@ h1 > .rise-line .rise-word { display: inline-block; }
 .count-up { position: relative; display: inline-block; font-variant-numeric: tabular-nums; }
 .count-up-size { opacity: 0; }
 .count-up-value { position: absolute; inset: 0 auto auto 0; white-space: nowrap; }
+/* Hides the final number for a moment on the first load, so it doesn't flash before counting. */
+@media (prefers-reduced-motion: no-preference) {
+  .count-up-value { animation: count-in 0.25s 0.15s backwards; }
+}
+@keyframes count-in { from { opacity: 0; } to { opacity: 1; } }
 
 .site-navigation-link { position: relative; }
 .site-navigation-line { position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; background: var(--ink); }
