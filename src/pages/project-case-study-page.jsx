@@ -5,6 +5,7 @@ import { SiteShell } from "../components/site-shell";
 import { motion, useReducedMotion } from "motion/react";
 import { CountUp, EASE, ImageReveal, Reveal, RiseTitle } from "../components/motion";
 import { CompareSlider } from "../components/compare-slider";
+import { ProjectZoom } from "../components/project-zoom";
 import { SequenceImage } from "../components/sequence-image";
 import "./project-case-study-page.css";
 
@@ -282,7 +283,12 @@ export function ProjectCaseStudyPage() {
           </dl>
         </header>
 
-        <ImageReveal className="project-hero-reveal"><ProjectImage image={project.hero} className="project-hero" priority /></ImageReveal>
+        <ProjectZoom
+          key={project.slug}
+          image={
+            <ImageReveal className="project-hero-reveal"><ProjectImage image={project.hero} className="project-hero" priority /></ImageReveal>
+          }
+        >
         {project.stats?.length > 0 && <ProjectStats items={project.stats} />}
 
         <div className="project-body-layout">
@@ -303,6 +309,7 @@ export function ProjectCaseStudyPage() {
             </Link>
           </nav>
         )}
+        </ProjectZoom>
       </article>
     </SiteShell>
   );

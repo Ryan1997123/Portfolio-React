@@ -1,0 +1,39 @@
+.project-zoom-image {
+  margin-top: 48px;
+}
+
+.project-zoom-image .project-hero {
+  margin-top: 0;
+}
+
+/* The image grows past the sides of the screen, so cut it off there. */
+.site-main:has(.project-zoom.is-active) {
+  overflow-x: clip;
+}
+
+.project-zoom.is-active .project-zoom-image {
+  position: sticky;
+  top: var(--zoom-top);
+}
+
+/* The rest of the page, which slides over the image. */
+.project-zoom.is-active .project-zoom-page {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--zoom-hold);
+  padding-top: 28px;
+}
+
+.project-zoom.is-active .project-zoom-page::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background: var(--page);
+  content: "";
+}
+
+@media (max-width: 680px) {
+  .project-zoom-image {
+    margin-top: 32px;
+  }
+}
