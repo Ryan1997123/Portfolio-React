@@ -6,7 +6,6 @@ import { BehanceIcon, GithubIcon, LinkedinIcon } from "../components/ui/SocialIc
 import meImage from "../assets/me-optimized.webp";
 import { photography, projects } from "../data/projects";
 import { getHeroImageSource } from "../data/project-images";
-import { useLanguage } from "../lib/LanguageContext";
 import { ProjectMockup, SiteLayout } from "./site-layout";
 
 const skills = [
@@ -22,13 +21,8 @@ const skills = [
 ];
 
 function RotatingIdentity() {
-  const { lang, t } = useLanguage();
   const [wordIndex, setWordIndex] = useState(0);
-  const words = t("identityWords");
-
-  useEffect(() => {
-    setWordIndex(0);
-  }, [lang]);
+  const words = ["Developer", "UX expert", "World Traveller", "Trilingual", "Design expert"];
 
   useEffect(() => {
     if (!words || words.length === 0) return undefined;
@@ -36,7 +30,7 @@ function RotatingIdentity() {
       setWordIndex((currentIndex) => (currentIndex + 1) % words.length);
     }, 2000);
     return () => clearInterval(interval);
-  }, [lang, words?.length]);
+  }, [words.length]);
 
   const currentWord = Array.isArray(words)
     ? words[wordIndex % words.length] || ""
@@ -44,8 +38,8 @@ function RotatingIdentity() {
 
   return (
     <div className="hero-identity" aria-live="polite">
-      <span className="hero-identity-prefix">{t("identityPrefix")}</span>
-      <span key={`${lang}-${wordIndex}`} className="hero-identity-word">
+      <span className="hero-identity-prefix">Also:</span>
+      <span key={wordIndex} className="hero-identity-word">
         {currentWord}
       </span>
     </div>
@@ -130,7 +124,6 @@ function PortraitDesignBackdrop({ x, y, prefersReducedMotion }) {
 }
 
 function ProjectsIndex() {
-  const { t, translateProject } = useLanguage();
   const [hoveredProject, setHoveredProject] = useState(null);
   const previewX = useMotionValue(0);
   const previewY = useMotionValue(0);
@@ -165,8 +158,8 @@ function ProjectsIndex() {
   return (
     <section className="projects-index">
       <div className="projects-index-intro">
-        <h2 className="section-display-heading">{t("projectsTitle")}</h2>
-        <p className="projects-index-copy">{t("projectsSub")}</p>
+        <h2 className="section-display-heading">PROJECTS</h2>
+        <p className="projects-index-copy">A closer look at the work, from first idea to final interaction.</p>
         <Link to="/work" className="projects-index-button">
           VIEW MORE <span aria-hidden="true">↗</span>
         </Link>
@@ -176,7 +169,7 @@ function ProjectsIndex() {
         onMouseLeave={() => setHoveredProject(null)}
       >
         {projects.slice(0, 5).map((rawProject, index) => {
-          const project = translateProject(rawProject);
+          const project = rawProject;
           return (
             <div key={project.slug} className="project-index-row">
               <Link
@@ -278,7 +271,6 @@ function PhotographyIndex() {
 }
 
 export function HomePage() {
-  const { t } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -328,7 +320,7 @@ export function HomePage() {
               </ScrambleText>
             </h1>
             <p className="max-w-xl text-pretty text-lg leading-relaxed text-zinc-400">
-              {t("heroBody")}
+              I design clear, user-centered digital experiences and front-end systems that simplify complex decisions, build trust, and turn research into product clarity.
             </p>
             <RotatingIdentity />
             <div className="flex flex-wrap gap-4">
@@ -336,7 +328,7 @@ export function HomePage() {
                 to="/work"
                 className="home-hero-cta w-fit px-5 py-3 font-mono text-xs uppercase tracking-[0.14em]"
               >
-                {t("exploreWork")} <span className="ml-3">↗</span>
+                Explore my work <span className="ml-3">↗</span>
               </Link>
             </div>
           </div>
@@ -358,7 +350,7 @@ export function HomePage() {
               </div>
             </div>
             <blockquote>
-              <em>&ldquo;&thinsp;{t("heroQuote")}&rdquo;</em>
+              <em>&ldquo;&thinsp;Ryan is dedicated to his craft. He takes careful effort to design for software applications, and helped keep our team organized rolling out new initiatives.&rdquo;</em>
             </blockquote>
             <div className="hero-proof-logos" aria-label="Social profiles">
               <a href="https://www.behance.net" aria-label="Behance" target="_blank" rel="noreferrer">
@@ -397,7 +389,7 @@ export function HomePage() {
         <section className="projects-index-header">
           <div className="mb-7 flex items-end justify-between border-b border-white/10 pb-4">
             <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
-              {t("selectedWork")}
+              Selected work
             </h2>
             <Link to="/work" className="text-sm text-zinc-500 hover:text-[#B10E1E]">
               View all ↗

@@ -7,9 +7,6 @@ import umbrellaStreet from "../assets/aboutme/oT0NlVII6dk9PKKP.jpg";
 import milanGallery from "../assets/aboutme/qvd0dER4TEM79Jds.jpg";
 import londonStreet from "../assets/aboutme/rmicbVaW7DRN3Scb.jpg";
 import meImage from "../assets/aboutme/me2-cutout.png";
-import resumePdf from "../assets/resume/Ryan_Monaghan_Resume_2026_Updated.pdf?url";
-import { useLanguage } from "../lib/LanguageContext";
-import { useTheme } from "../lib/ThemeContext";
 import { SiteLayout } from "./site-layout";
 
 const aboutPrinciples = [
@@ -430,13 +427,10 @@ function BeatContent({ beat }) {
 }
 
 function AboutStories({ chapters }) {
-  const { theme } = useTheme();
   return (
     <div className="about-story-sections">
       {chapters.map((chapter) => {
-        const colors = theme === "light"
-          ? { background: "#f5f3ef", color: "#191817" }
-          : storyThemes[chapter.theme];
+        const colors = storyThemes[chapter.theme];
 
         return (
           <section key={chapter.id} className="about-story-chapter" style={colors}>
@@ -463,16 +457,15 @@ function AboutStories({ chapters }) {
 }
 
 export function AboutPage() {
-  const { lang, t } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const [factsVisible, setFactsVisible] = useState(false);
   const [approachVisible, setApproachVisible] = useState(false);
 
   const aboutDetails = [
-    [t("location"), t("locationVal")],
-    [t("languagesLabel"), t("languagesVal")],
-    [t("currentlyLabel"), t("currentlyVal")],
-    [t("yearsActiveLabel"), t("yearsActiveVal")],
+    ["Location", "New York, NY"],
+    ["Languages", "English, Korean, Japanese"],
+    ["Currently", "Product Designer at Studio RX"],
+    ["Years active", "5+ years of experience"],
   ];
 
   return (
@@ -491,13 +484,12 @@ export function AboutPage() {
             <div className="about-intro-topline">
               <p className="page-eyebrow font-mono text-xs uppercase tracking-[0.22em] text-[#B10E1E]">
                 <ScrambleText
-                  key={lang}
                   active={!prefersReducedMotion}
                   delay={stagger(0.035)}
                   duration={0.4}
                   chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/"
                 >
-                  {t("aboutEyebrow")} / PROFILE
+                  ABOUT / PROFILE
                 </ScrambleText>
               </p>
               <p className="about-intro-note">New York / Product design</p>
@@ -581,16 +573,16 @@ export function AboutPage() {
               }}
             >
               <span className="about-summary-label font-mono">
-                {t("aboutProfileLabel")}
+                Profile / 001
               </span>
-              <p className="about-summary-copy">{t("aboutSummaryCopy")}</p>
+              <p className="about-summary-copy">I am a user-focused product designer with a foundation in computer science and over five years of experience transforming complex challenges into intuitive, user-centered digital products that improve clarity, trust, and decision-making.</p>
               <div className="about-actions">
                 <a
                   className="about-action about-action-primary"
-                  href={resumePdf}
-                  download="Ryan_Monaghan_Resume_2026_Updated.pdf"
+                  href="/Ryan-Monaghan-Resume.pdf"
+                  download="Ryan-Monaghan-Resume.pdf"
                 >
-                  <span>{t("downloadResume")}</span>
+                  <span>Download resume</span>
                   <DownloadSimple size={18} weight="bold" aria-hidden="true" />
                 </a>
               </div>
@@ -616,7 +608,7 @@ export function AboutPage() {
               >
                 <dt>
                   <ScrambleText
-                    key={`${lang}-${label}`}
+                    key={label}
                     active={factsVisible && !prefersReducedMotion}
                     delay={stagger(0.025)}
                     duration={0.3}
@@ -666,7 +658,7 @@ export function AboutPage() {
                     </ScrambleText>
                   </span>
                 ),
-                title: <h2>{t("approach")}</h2>,
+                title: <h2>Approach</h2>,
                 visual: <ApproachSketch />,
                 beats: approachBeats,
               },

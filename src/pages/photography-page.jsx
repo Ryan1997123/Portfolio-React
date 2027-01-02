@@ -2,11 +2,9 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { photography } from "../data/projects";
-import { useLanguage } from "../lib/LanguageContext";
 import { PageIntro, SiteLayout } from "./site-layout";
 
 function PhotographyGallery() {
-  const { t } = useLanguage();
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   const closeButtonRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
@@ -34,9 +32,9 @@ function PhotographyGallery() {
       aria-labelledby="photography-gallery-title"
     >
       <div className="photography-gallery-heading">
-        <span>{t("allPhotos")}</span>
+        <span>ALL PHOTOS / 2026</span>
         <h2 id="photography-gallery-title">
-          {t("bestShots")} <sup>{photography.length}</sup>
+          MY BEST SHOTS <sup>{photography.length}</sup>
         </h2>
       </div>
       <div className="photography-card-grid">
@@ -106,16 +104,14 @@ function PhotographyGallery() {
 }
 
 export function PhotographyPage() {
-  const { t } = useLanguage();
-
   return (
     <SiteLayout>
       <div className="photography-page">
         <PageIntro
           className="photography-page-intro"
-          eyebrow={t("photoEyebrow")}
-          title={t("photoTitle")}
-          body={t("photoBody")}
+          eyebrow="PHOTOGRAPHY"
+          title="Photographs by Ryan"
+          body="Photos I have taken along the way, from places I have visited to details I did not want to forget."
         />
         <PhotographyGallery />
       </div>

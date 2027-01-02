@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { ScrambleText } from "motion-plus/react";
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "@phosphor-icons/react";
 import googleWires from "../assets/gaming_gear/Google_wires.png";
 import mazeImage from "../assets/gaming_gear/maze.png";
@@ -116,7 +116,6 @@ import aarProjectMobile from "../assets/aar/src/assets/aar/project-mobile.webp";
 import aarInquiryMobile from "../assets/aar/src/assets/aar/inquiry-mobile.webp";
 import { getHeroImageSource } from "../data/project-images";
 import { projects } from "../data/projects";
-import { useLanguage } from "../lib/LanguageContext";
 import { PageIntro, ProjectMockup, SiteLayout } from "./site-layout";
 
 const sftFinalImages = Object.fromEntries(
@@ -248,8 +247,6 @@ const caseStudyImages = {
   ...sftFinalImages,
 };
 
-const PROJECT_PASSWORD = "Ryanswork123@";
-const UNLOCK_STORAGE_KEY = "portfolio-projects-unlocked";
 const PRODUCT_TYPES = {
   "RESPONSIVE WEBSITE": "Responsive site",
   "MOBILE APP": "Mobile app",
@@ -259,6 +256,16 @@ const PRODUCT_TYPES = {
   "SAAS PLATFORM": "SaaS platform",
   "DISPLAY AD": "Animated banner",
   "DATA TOOL": "Interactive data tool",
+};
+
+const PROJECT_ACTION_LABELS = {
+  viewGmgWebsite: "Visit the live gMG website",
+  viewLiveWebsite: "View live website",
+  viewWaihaWebsite: "Explore the wAIHA website",
+  viewFigmaDesign: "View the caregiver resource design in Figma",
+  viewMelodyHighFidelity: "Try the high-fidelity prototype",
+  viewMelodyLowFidelity: "Explore the low-fidelity prototype",
+  viewMelodyFigma: "View the Melody Figma file",
 };
 
 function getProductType(category) {
@@ -271,22 +278,15 @@ function resolveCaseStudyImage(imageKey) {
 }
 
 export function CaseStudyPage() {
-  const { lang, t, translateProject } = useLanguage();
   const { slug } = useParams();
   const projectIndex = projects.findIndex((item) => item.slug === slug);
-  const rawProject = projects[projectIndex];
-  const project = translateProject(rawProject);
+  const project = projects[projectIndex];
   const nextProject =
     projectIndex !== -1 && projectIndex < projects.length - 1
-      ? translateProject(projects[projectIndex + 1])
+      ? projects[projectIndex + 1]
       : null;
   const prefersReducedMotion = useReducedMotion();
   const [lightboxImage, setLightboxImage] = useState(null);
-  const [unlocked, setUnlocked] = useState(false);
-
-  useEffect(() => {
-    setUnlocked(sessionStorage.getItem(UNLOCK_STORAGE_KEY) === "true");
-  }, []);
 
   useEffect(() => {
     if (!lightboxImage) return undefined;
@@ -314,20 +314,6 @@ export function CaseStudyPage() {
   }
 
   const productType = getProductType(project.category);
-
-  if (project.protected && !unlocked) {
-    return (
-      <SiteLayout>
-        <PasswordGate
-          title={project.title}
-          onUnlock={() => {
-            sessionStorage.setItem(UNLOCK_STORAGE_KEY, "true");
-            setUnlocked(true);
-          }}
-        />
-      </SiteLayout>
-    );
-  }
 
   const revealTransition = prefersReducedMotion
     ? { duration: 0 }
@@ -400,9 +386,9 @@ export function CaseStudyPage() {
               <div className="case-study-hero-image-links">
                 {project.heroScreens.map(({ label, image }) => (
                   <a key={image} href={resolveCaseStudyImage(image)} target="_blank" rel="noopener noreferrer">
-                    {label}: {t("viewFullSizeImage")}
+                    {label}: View full-size image
                     <span aria-hidden="true"> ↗</span>
-                    <span className="sr-only"> ({t("opensInNewTab")})</span>
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 ))}
               </div>
@@ -415,31 +401,31 @@ export function CaseStudyPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {t(project.liveUrlLabelKey || "viewLiveWebsite")}
+                  {PROJECT_ACTION_LABELS[project.liveUrlLabelKey] || "View live website"}
                   <span aria-hidden="true"> ↗</span>
-                  <span className="sr-only"> ({t("opensInNewTab")})</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </div>
             )}
             <div className="case-study-meta">
               <div>
-                <p className="case-study-label">{t("roleHeading")}</p>
+                <p className="case-study-label">Role</p>
                 <p>{project.role}</p>
               </div>
               {productType && (
                 <div>
-                  <p className="case-study-label">{t("productTypeHeading")}</p>
+                  <p className="case-study-label">Product type</p>
                   <p>{productType}</p>
                 </div>
               )}
               {project.tools && (
                 <div>
-                  <p className="case-study-label">{t("toolsHeading")}</p>
+                  <p className="case-study-label">Tools</p>
                   <p>{project.tools}</p>
                 </div>
               )}
               <div className="case-study-meta-impact">
-                <p className="case-study-label">{t("outcomesHeading")}</p>
+                <p className="case-study-label">Project outcomes</p>
                 <ul>
                   {project.outcomes.map((outcome) => (
                     <li key={outcome}>{outcome}</li>
@@ -450,14 +436,14 @@ export function CaseStudyPage() {
           </motion.div>
           <CaseStudySection
             number="01"
-            title={t("overview").replace(/^01 \/ /, "")}
+            title="Overview"
             body={project.overview}
             index={0}
             prefersReducedMotion={prefersReducedMotion}
           />
           <CaseStudySection
             number="02"
-            title={t("challenge").replace(/^02 \/ /, "")}
+            title="The Challenge"
             body={project.problem}
             index={1}
             prefersReducedMotion={prefersReducedMotion}
@@ -471,7 +457,7 @@ export function CaseStudyPage() {
           </CaseStudySection>
           <CaseStudySection
             number="03"
-            title={t("researchLabel").replace(/^03 \/ /, "")}
+            title="Research & Discovery"
             body={project.research}
             index={2}
             prefersReducedMotion={prefersReducedMotion}
@@ -510,7 +496,7 @@ export function CaseStudyPage() {
                   delay: prefersReducedMotion ? 0 : 0.16,
                 }}
               >
-                {t("processLabel")}
+                Process & Iterations
               </motion.p>
               <motion.h2
                 initial={{ opacity: 0, x: prefersReducedMotion ? 0 : -24 }}
@@ -521,7 +507,7 @@ export function CaseStudyPage() {
                   delay: prefersReducedMotion ? 0 : 0.22,
                 }}
               >
-                {(lang === "en" && project.processHeading) || t("processSub")}
+                {project.processHeading || "Finding the clearest path through the work."}
               </motion.h2>
             </div>
             <CaseStudyCopy
@@ -576,7 +562,7 @@ export function CaseStudyPage() {
                   delay: prefersReducedMotion ? 0 : 0.16,
                 }}
               >
-                {t("solutionLabel")}
+                Solution
               </motion.p>
               <motion.h2
                 initial={{ opacity: 0, x: prefersReducedMotion ? 0 : 24 }}
@@ -587,7 +573,7 @@ export function CaseStudyPage() {
                   delay: prefersReducedMotion ? 0 : 0.22,
                 }}
               >
-                {(lang === "en" && project.solutionHeading) || t("solutionSub")}
+                {project.solutionHeading || "A system designed to make the important parts easier to see."}
               </motion.h2>
             </div>
             <CaseStudyCopy
@@ -641,9 +627,9 @@ export function CaseStudyPage() {
             <div className="case-study-resource-links">
               {project.resourceLinks.map(({ labelKey, href }) => (
                 <a key={href} href={href} target="_blank" rel="noopener noreferrer">
-                  {t(labelKey)}
+                  {PROJECT_ACTION_LABELS[labelKey] || labelKey}
                   <span aria-hidden="true"> ↗</span>
-                  <span className="sr-only"> ({t("opensInNewTab")})</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ))}
             </div>
@@ -651,7 +637,7 @@ export function CaseStudyPage() {
           {project.figmaEmbedAtEnd && (
             <section className="case-study-bottom-figma" aria-labelledby="case-study-figma-heading">
               <div className="case-study-section-heading">
-                <h2 id="case-study-figma-heading">{t("fullDesignHeading")}</h2>
+                <h2 id="case-study-figma-heading">Explore the full product design and layout</h2>
               </div>
               <FigmaEmbed
                 src={project.figmaEmbed}
@@ -659,15 +645,15 @@ export function CaseStudyPage() {
               />
             </section>
           )}
-          <nav className="case-study-nav" aria-label={t("work")}>
+          <nav className="case-study-nav" aria-label="Work">
             <Link to="/work" className="case-study-back">
               <ArrowLeft aria-hidden="true" />
-              <span>{t("backToWork")}</span>
+              <span>Back to work</span>
             </Link>
             {nextProject && (
               <Link to={`/work/${nextProject.slug}`} className="case-study-next">
                 <span className="case-study-next-copy">
-                  <span className="case-study-next-label">{t("nextProject")}</span>
+                  <span className="case-study-next-label">Next Project</span>
                   <span className="case-study-next-title">{nextProject.title}</span>
                 </span>
                 <ArrowRight aria-hidden="true" />
@@ -683,83 +669,6 @@ export function CaseStudyPage() {
         )}
       </div>
     </SiteLayout>
-  );
-}
-
-function PasswordGate({ title, onUnlock }) {
-  const navigate = useNavigate();
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState(false);
-  const inputRef = useRef(null);
-
-  useEffect(() => {
-    inputRef.current?.focus();
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") navigate("/work");
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
-    };
-  }, [navigate]);
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    if (password === PROJECT_PASSWORD) {
-      onUnlock();
-    } else {
-      setError(true);
-      setPassword("");
-      inputRef.current?.focus();
-    }
-  };
-
-  return (
-    <div
-      className="password-gate"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="password-gate-title"
-    >
-      <form className="password-gate-panel" onSubmit={handleSubmit}>
-        <p className="case-study-label">Protected project</p>
-        <h2 id="password-gate-title">{title}</h2>
-        <p className="password-gate-copy">
-          This case study is password protected. Enter the password to view it.
-        </p>
-        <label htmlFor="password-gate-input" className="sr-only">
-          Password
-        </label>
-        <input
-          id="password-gate-input"
-          ref={inputRef}
-          type="password"
-          autoComplete="current-password"
-          value={password}
-          onChange={(event) => {
-            setPassword(event.target.value);
-            setError(false);
-          }}
-          aria-invalid={error}
-          aria-describedby={error ? "password-gate-error" : undefined}
-        />
-        {error && (
-          <p id="password-gate-error" className="password-gate-error" role="alert">
-            Incorrect password. Please try again.
-          </p>
-        )}
-        <div className="password-gate-actions">
-          <Link to="/work" className="password-gate-cancel">
-            Cancel
-          </Link>
-          <button type="submit" className="password-gate-submit">
-            Unlock
-          </button>
-        </div>
-      </form>
-    </div>
   );
 }
 
@@ -890,7 +799,6 @@ function CaseStudyCopy({ body, prefersReducedMotion, initialX, transition }) {
 }
 
 function CaseStudyCarousel({ items, project, prefersReducedMotion, onOpen }) {
-  const { t } = useLanguage();
   const trackRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -932,8 +840,8 @@ function CaseStudyCarousel({ items, project, prefersReducedMotion, onOpen }) {
       }}
     >
       <div className="case-study-section-heading">
-        <p className="case-study-label">{t("finalImagesLabel")}</p>
-        <h2>{t("finalImagesSub")}</h2>
+        <p className="case-study-label">Final Images</p>
+        <h2>Every screen from the finished design.</h2>
       </div>
       <div className="case-study-carousel">
         <button
@@ -1003,8 +911,6 @@ function CaseStudyCarousel({ items, project, prefersReducedMotion, onOpen }) {
 }
 
 function CaseStudyScreenshotGrid({ items, project, prefersReducedMotion, onOpen }) {
-  const { t } = useLanguage();
-
   return (
     <motion.section
       id="case-study-section-06"
@@ -1019,8 +925,8 @@ function CaseStudyScreenshotGrid({ items, project, prefersReducedMotion, onOpen 
       }}
     >
       <div className="case-study-section-heading">
-        <p className="case-study-label">{t("finalImagesLabel")}</p>
-        <h2>{t("selectedFinalImagesSub")}</h2>
+        <p className="case-study-label">Final Images</p>
+        <h2>Selected screens from the finished design.</h2>
       </div>
       <div className="case-study-screenshot-grid">
         {items.map((item, index) => (

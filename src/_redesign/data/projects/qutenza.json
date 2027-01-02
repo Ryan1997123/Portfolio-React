@@ -1,0 +1,354 @@
+{
+  "slug": "qutenza",
+  "kicker": "Interactive visual aid, Qutenza",
+  "title": "One story, told four ways.",
+  "intro": "A tablet presentation for conversations with doctors about a nerve pain treatment. It changes for each kind of specialist.",
+  "meta": [
+    {
+      "label": "My role",
+      "value": "Designer"
+    },
+    {
+      "label": "Team",
+      "value": "Me and two other designers"
+    },
+    {
+      "label": "Client",
+      "value": "Averitas Pharma"
+    },
+    {
+      "label": "Time",
+      "value": "2026"
+    }
+  ],
+  "hero": {
+    "src": "images/projects/qutenza/hero.webp",
+    "width": 2192,
+    "height": 1280,
+    "alt": "Two Qutenza visual aid screens, one in front of the other."
+  },
+  "stats": [
+    {
+      "value": "21",
+      "label": "screens I designed, pop-ups included"
+    },
+    {
+      "value": "4",
+      "label": "kinds of specialist, each with their own version"
+    },
+    {
+      "value": "5",
+      "label": "medical societies, in a different order for each"
+    },
+    {
+      "value": "4",
+      "label": "layout options tried for one key page"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "The background",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "Qutenza is a prescription treatment that a healthcare provider applies to the skin. It’s used for some kinds of nerve pain, including pain in the feet caused by diabetes.",
+            "This tablet presentation supports conversations with doctors about it. Two other designers and I worked on the new layout together, and this page covers the screens I designed."
+          ]
+        }
+      ],
+      "index": "Background",
+      "id": "the-background"
+    },
+    {
+      "heading": "The conflict",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "Neurologists, pain specialists, podiatrists and endocrinologists all see this kind of pain, but they come at it from different places. One set of screens for everyone would feel generic, and four unrelated sets would be hard to keep consistent."
+          ]
+        }
+      ],
+      "index": "Conflict",
+      "id": "the-conflict"
+    },
+    {
+      "heading": "The research",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "The team mapped a flow for each specialty before designing the final screens. It marked which pages could stay the same for everyone and which ones should change, and some messages were left open until the market research came in."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/qutenza/01-what-stays-and-what-changes.webp",
+              "width": 2192,
+              "height": 840,
+              "alt": "A table showing which pages stay the same for every specialist and which ones change.",
+              "dense": true
+            }
+          ]
+        }
+      ],
+      "index": "Research",
+      "id": "the-research"
+    },
+    {
+      "heading": "The guidelines page",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "This page lists the medical societies that recommend the treatment. In the old layout the list sat in two uneven columns, and the quote beside it competed for attention.",
+            "We tried four styles for the list. The final one is a single column you can read in a few seconds, with the quote in its own space below."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/qutenza/02-guidelines-old.webp",
+              "width": 1072,
+              "height": 860,
+              "alt": "The old layout. Two uneven columns, with a quote off to the side.",
+              "caption": {
+                "title": "The old layout",
+                "text": "Two uneven columns, with a quote off to the side."
+              }
+            },
+            {
+              "src": "images/projects/qutenza/03-guidelines-new.webp",
+              "width": 1072,
+              "height": 860,
+              "alt": "The new layout. One list, one quote and one button.",
+              "caption": {
+                "title": "The new layout",
+                "text": "One list, one quote and one button."
+              }
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/qutenza/04-four-options.webp",
+              "width": 2192,
+              "height": 540,
+              "alt": "Four layout options for the list of medical societies.",
+              "dense": true
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "A. Solid panel",
+              "text": "Strong, but heavy."
+            },
+            {
+              "title": "B. Raised cards",
+              "text": "Tidy, with more boxes to read."
+            },
+            {
+              "title": "C. Single column",
+              "text": "The easiest list to scan."
+            },
+            {
+              "title": "D. Soft green",
+              "text": "Calmer, but still two columns."
+            }
+          ]
+        }
+      ],
+      "index": "Guidelines",
+      "id": "the-guidelines-page"
+    },
+    {
+      "heading": "Your society first",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "All four specialties get the same five societies in the same layout. What changes is the order. The society that doctor knows best moves to the top and into the headline."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/qutenza/05-neurologists.webp",
+              "width": 1072,
+              "height": 800,
+              "alt": "Neurologists. Opens with the American Academy of Neurology.",
+              "caption": {
+                "title": "Neurologists",
+                "text": "Opens with the American Academy of Neurology."
+              }
+            },
+            {
+              "src": "images/projects/qutenza/06-pain-specialists.webp",
+              "width": 1072,
+              "height": 800,
+              "alt": "Pain specialists. Opens with the American Society of Pain and Neuroscience.",
+              "caption": {
+                "title": "Pain specialists",
+                "text": "Opens with the American Society of Pain and Neuroscience."
+              }
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/qutenza/07-endocrinologists.webp",
+              "width": 1072,
+              "height": 800,
+              "alt": "Endocrinologists. Opens with the two diabetes and endocrinology groups.",
+              "caption": {
+                "title": "Endocrinologists",
+                "text": "Opens with the two diabetes and endocrinology groups."
+              }
+            },
+            {
+              "src": "images/projects/qutenza/08-podiatrists.webp",
+              "width": 1072,
+              "height": 800,
+              "alt": "Podiatrists. Opens with the American Limb Preservation Society.",
+              "caption": {
+                "title": "Podiatrists",
+                "text": "Opens with the American Limb Preservation Society."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Four versions",
+      "id": "your-society-first"
+    },
+    {
+      "heading": "Calmer charts",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "The old chart said its main number twice, once on the line and once in a box at the side. In the new one, the labels on the line show the change over time and the main number appears once, underneath. The study’s limits sit right below it."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/qutenza/09-pain-chart-old.webp",
+              "width": 1072,
+              "height": 940,
+              "alt": "The old layout. An early draft. “FPO” marks a placeholder.",
+              "caption": {
+                "title": "The old layout",
+                "text": "An early draft. “FPO” marks a placeholder."
+              }
+            },
+            {
+              "src": "images/projects/qutenza/10-pain-chart-new.webp",
+              "width": 1072,
+              "height": 940,
+              "alt": "The new layout. One number to remember, and room around the line.",
+              "caption": {
+                "title": "The new layout",
+                "text": "One number to remember, and room around the line."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Charts",
+      "id": "calmer-charts"
+    },
+    {
+      "heading": "A closer look",
+      "blocks": [
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/qutenza/11-product-features.webp",
+              "width": 1072,
+              "height": 860,
+              "alt": "Three reasons, three colors. A version for endocrinologists, in the brand’s own colors.",
+              "caption": {
+                "title": "Three reasons, three colors",
+                "text": "A version for endocrinologists, in the brand’s own colors."
+              }
+            },
+            {
+              "src": "images/projects/qutenza/12-phn-study.webp",
+              "width": 1072,
+              "height": 860,
+              "alt": "Two results, one screen. Tabs switch between them, so neither chart gets squeezed.",
+              "caption": {
+                "title": "Two results, one screen",
+                "text": "Tabs switch between them, so neither chart gets squeezed."
+              }
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/qutenza/13-sleep-chart.webp",
+              "width": 1072,
+              "height": 860,
+              "alt": "The same chart style. Once you’ve read one chart, you can read the rest.",
+              "caption": {
+                "title": "The same chart style",
+                "text": "Once you’ve read one chart, you can read the rest."
+              }
+            },
+            {
+              "src": "images/projects/qutenza/14-references-pop-up.webp",
+              "width": 1072,
+              "height": 860,
+              "alt": "Sources one tap away. The references open over the page, so nobody loses their place.",
+              "caption": {
+                "title": "Sources one tap away",
+                "text": "The references open over the page, so nobody loses their place."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Closer look",
+      "id": "a-closer-look"
+    },
+    {
+      "heading": "The resolution",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "The new layout keeps one structure for everyone and changes only what each specialist cares about. The guidelines, the charts and the summaries I designed now follow the same pattern across all four versions.",
+            "I worked on this with two other designers, so the full presentation is a team effort. However, the screens displayed are all my work."
+          ]
+        }
+      ],
+      "index": "Resolution",
+      "id": "the-resolution"
+    }
+  ]
+}

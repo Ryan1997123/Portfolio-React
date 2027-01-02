@@ -1,0 +1,307 @@
+{
+  "slug": "flarecast",
+  "kicker": "Flarecast",
+  "title": "Four answers, big enough to read.",
+  "intro": "A tool for people with a chronic lung disease. Enter a ZIP code and see what could trigger a flare near you today.",
+  "meta": [
+    {
+      "label": "My role",
+      "value": "Main designer, results screens"
+    },
+    {
+      "label": "Product",
+      "value": "Interactive data tool"
+    },
+    {
+      "label": "Tools",
+      "value": "Figma, Figma Make"
+    },
+    {
+      "label": "Time",
+      "value": "2026"
+    }
+  ],
+  "hero": {
+    "src": "images/projects/flarecast/hero.webp",
+    "width": 2192,
+    "height": 1200,
+    "alt": "Flarecast results on desktop and phone, with four readings shown as a shape and in words."
+  },
+  "stats": [
+    {
+      "value": "4",
+      "label": "readings in one card"
+    },
+    {
+      "value": "2x",
+      "label": "larger readings on desktop, from 11px to 22px"
+    },
+    {
+      "value": "3",
+      "label": "risk levels, designed for desktop and phone"
+    },
+    {
+      "value": "2",
+      "label": "steps: the country first, then your ZIP code"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "The background",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "Bronchiectasis is a chronic lung disease, and cold, flu, air quality and temperature can all trigger a flare. Flarecast shows people what those four look like where they live.",
+            "It started as a prototype in Figma Make, and our design team brought it into Figma. I was the main designer for the results screens. My job was to restructure the data so it was accurate and easy to read."
+          ]
+        }
+      ],
+      "index": "Background",
+      "id": "the-background"
+    },
+    {
+      "heading": "The conflict",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "People came for four answers. In the earlier layout, those answers had to share the screen with a map.",
+            "On a phone it was harder still, because you had to scroll past the map to reach them."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/flarecast/01-earlier-layout-annotated.webp",
+              "width": 2192,
+              "height": 1280,
+              "alt": "The earlier layout with two numbered markers: a large map and a narrow card of readings.",
+              "dense": true
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. The map took over",
+              "text": "It filled most of the screen."
+            },
+            {
+              "title": "2. The answers were small",
+              "text": "Four readings in a narrow card, in 11px type."
+            }
+          ]
+        }
+      ],
+      "index": "Conflict",
+      "id": "the-conflict"
+    },
+    {
+      "heading": "Three real places",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "I designed with three real places that give very different results. If the layout worked for all three, it could handle what came in between."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 3,
+          "items": [
+            {
+              "src": "images/projects/flarecast/02-high-summit-lake-nevada.webp",
+              "width": 696,
+              "height": 696,
+              "alt": "High: Summit Lake, Nevada. Cold is at extreme risk, and the air is very unhealthy.",
+              "caption": {
+                "title": "High: Summit Lake, Nevada",
+                "text": "Cold is at extreme risk, and the air is very unhealthy."
+              }
+            },
+            {
+              "src": "images/projects/flarecast/03-mixed-soldier-kansas.webp",
+              "width": 696,
+              "height": 696,
+              "alt": "Mixed: Soldier, Kansas. Flu is high, while cold is neutral.",
+              "caption": {
+                "title": "Mixed: Soldier, Kansas",
+                "text": "Flu is high, while cold is neutral."
+              }
+            },
+            {
+              "src": "images/projects/flarecast/04-low-gordon-nebraska.webp",
+              "width": 696,
+              "height": 696,
+              "alt": "Low: Gordon, Nebraska. Small, cool shapes all the way around.",
+              "caption": {
+                "title": "Low: Gordon, Nebraska",
+                "text": "Small, cool shapes all the way around."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Real places",
+      "id": "three-real-places"
+    },
+    {
+      "heading": "The decision",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "I split the map and the answers into two steps. You start with a map of the whole country. Once you search your ZIP code, your readings get the full width of the screen."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/flarecast/05-step-1.webp",
+              "width": 1072,
+              "height": 800,
+              "alt": "Step 1: the country. See where conditions are worst right now.",
+              "caption": {
+                "title": "Step 1: the country",
+                "text": "See where conditions are worst right now."
+              }
+            },
+            {
+              "src": "images/projects/flarecast/06-step-2.webp",
+              "width": 1072,
+              "height": 800,
+              "alt": "Step 2: your ZIP code. The map steps aside, and your readings take over.",
+              "caption": {
+                "title": "Step 2: your ZIP code",
+                "text": "The map steps aside, and your readings take over."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Decision",
+      "id": "the-decision"
+    },
+    {
+      "heading": "One card",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "Each reading shows up twice: as a shape that grows and changes color with the risk, and as plain words beside it. Nobody has to rely on color alone."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/flarecast/07-results-card-annotated.webp",
+              "width": 2192,
+              "height": 1120,
+              "alt": "The results card with three numbered markers: the shape, the ratings in words and the timeline.",
+              "dense": true
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. A shape for each reading",
+              "text": "Bigger and warmer means more risk."
+            },
+            {
+              "title": "2. The same thing in words",
+              "text": "Four plain ratings, in 22px type."
+            },
+            {
+              "title": "3. A look ahead",
+              "text": "Move along the timeline to see the next two weeks."
+            }
+          ]
+        }
+      ],
+      "index": "One card",
+      "id": "one-card"
+    },
+    {
+      "heading": "On a phone",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "The card comes right after the search box, so nobody has to scroll past a map to find their answers."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/flarecast/08-phones.webp",
+              "width": 2192,
+              "height": 1320,
+              "alt": "Flarecast results on three phones."
+            }
+          ]
+        }
+      ],
+      "index": "On a phone",
+      "id": "on-a-phone"
+    },
+    {
+      "heading": "A closer look",
+      "blocks": [
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/flarecast/09-type-size.webp",
+              "width": 1072,
+              "height": 800,
+              "alt": "Twice as large. The earlier readings on top, and the new ones below.",
+              "caption": {
+                "title": "Twice as large",
+                "text": "The earlier readings on top, and the new ones below."
+              }
+            },
+            {
+              "src": "images/projects/flarecast/10-beneficial.webp",
+              "width": 1072,
+              "height": 800,
+              "alt": "A note where it helps. “Beneficial” is the lowest rating, so the card says so.",
+              "caption": {
+                "title": "A note where it helps",
+                "text": "“Beneficial” is the lowest rating, so the card says so."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Closer look",
+      "id": "a-closer-look"
+    },
+    {
+      "heading": "The resolution",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "The four answers went from a narrow card beside a map to one wide card of their own. The readings are twice as large on desktop, and they come right after the search box on a phone.",
+            "The same layout works for high, mixed and low readings. I’ve cropped the client’s branding out of these images."
+          ]
+        }
+      ],
+      "index": "Resolution",
+      "id": "the-resolution"
+    }
+  ]
+}

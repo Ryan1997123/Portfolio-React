@@ -1,0 +1,514 @@
+{
+  "slug": "aar-construction",
+  "kicker": "AAR Construction, freelance client",
+  "title": "One form, not two.",
+  "intro": "A homeowner and an architect want very different things from a contractor. AAR’s old site gave them both the same single page.",
+  "meta": [
+    {
+      "label": "My role",
+      "value": "Research, design and code"
+    },
+    {
+      "label": "Team size",
+      "value": "One designer, plus the client"
+    },
+    {
+      "label": "Stage",
+      "value": "Redesign, first meeting to launch"
+    },
+    {
+      "label": "Time",
+      "value": "About six weeks"
+    }
+  ],
+  "hero": {
+    "src": "images/projects/aar-construction/hero.webp",
+    "width": 2192,
+    "height": 1202,
+    "alt": "The AAR Construction website on desktop and phone."
+  },
+  "sections": [
+    {
+      "heading": "The result",
+      "blocks": [
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "12",
+              "label": "inquiries since launch, roughly"
+            },
+            {
+              "value": "100",
+              "label": "new visitors"
+            },
+            {
+              "value": "3",
+              "label": "audiences, each with their own page"
+            },
+            {
+              "value": "1",
+              "label": "inquiry form, down from two"
+            }
+          ]
+        }
+      ],
+      "index": "Result",
+      "id": "the-result"
+    },
+    {
+      "heading": "The conflict",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "Homeowners want to see finished homes and ask for an estimate. Architects want proof that AAR can build from their drawings. The old site put everyone on one page, and it was cut off on phones.",
+            "The owner, Armando, studied architecture. He wanted more work with architects and with luxury homeowners in New York City, while keeping his general homeowner clients.",
+            "So the site had to look high-end to luxury clients and still feel affordable to everyone else. I gave architects their own section on working with AAR, with a printable PDF portfolio I made of its residential and commercial work."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/aar-construction/01-old-site.webp",
+              "width": 1078,
+              "height": 790,
+              "alt": "The old AAR website on desktop, with everything on one page."
+            },
+            {
+              "src": "images/projects/aar-construction/02-old-site-on-a-phone.webp",
+              "width": 1078,
+              "height": 790,
+              "alt": "The old AAR website on a phone, with the page cut off at the side."
+            }
+          ]
+        }
+      ],
+      "index": "Conflict",
+      "id": "the-conflict"
+    },
+    {
+      "heading": "The audit",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "I went through the old site screen by screen and noted what worked, what was missing and what to try next. The biggest problems: no clear first step, too much to read, and a layout that broke on phones."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/aar-construction/03-audit-board.webp",
+              "width": 2192,
+              "height": 742,
+              "alt": "The audit board: screenshots of the old site with notes on what worked and what was missing.",
+              "dense": true
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Worth keeping",
+              "text": "AAR’s colors, real photos of its work, and easy-to-find contact details."
+            },
+            {
+              "title": "Missing",
+              "text": "A clear call to action, reviews, project filters, and a layout that fits a phone."
+            },
+            {
+              "title": "What I asked next",
+              "text": "How might we make the estimate form simpler, and fit it to each kind of project?"
+            }
+          ]
+        }
+      ],
+      "index": "Audit",
+      "id": "the-audit"
+    },
+    {
+      "heading": "The research",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "I relied on secondary and competitor research instead of interviews. I looked at what works on big contractors’ sites, and what smaller contractors in New York City and Westchester leave out. I also studied architects’ portfolios, to learn how they like to see work presented."
+          ]
+        }
+      ],
+      "index": "Research",
+      "id": "the-research"
+    },
+    {
+      "heading": "The turning point",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "From that research, I mapped the three people the site had to work for: a homeowner couple, a high-end city client and an architect. Architects needed two things the old site never offered: a path of their own, and a PDF to share with clients."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/aar-construction/04-mark-and-jen-russo.webp",
+              "width": 2192,
+              "height": 2094,
+              "alt": "Persona: Mark and Jen Russo, a homeowner couple.",
+              "dense": true
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/aar-construction/05-catherine-hale.webp",
+              "width": 2192,
+              "height": 2138,
+              "alt": "Persona: Catherine Hale, a high-end New York City client.",
+              "dense": true
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/aar-construction/06-james-reyes.webp",
+              "width": 2192,
+              "height": 2182,
+              "alt": "Persona: James Reyes, an architect.",
+              "dense": true
+            }
+          ]
+        }
+      ],
+      "index": "Personas",
+      "id": "the-turning-point"
+    },
+    {
+      "heading": "The journey",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "I mapped the full journey for all three people. The architect’s changed my plan the most, because most of his decision happens on the site, before anyone at AAR knows he’s there."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/aar-construction/07-james-architect.webp",
+              "width": 2192,
+              "height": 916,
+              "alt": "Journey map for James, the architect, from first search to hiring.",
+              "dense": true,
+              "caption": {
+                "text": "Yellow marks the two ideas that made it onto the site."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Journey",
+      "id": "the-journey"
+    },
+    {
+      "heading": "The structure",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "I sorted the content into pages before drawing any screens. The contact button belonged on every page that sells the work, while the form itself needed only one home. Then I grew the single page into six sections. Armando went over it with me in person and approved it."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/aar-construction/08-card-sort.webp",
+              "width": 2192,
+              "height": 954,
+              "alt": "Card sort",
+              "dense": true,
+              "caption": {
+                "text": "Card sort"
+              }
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/aar-construction/09-sitemap.webp",
+              "width": 1356,
+              "height": 654,
+              "alt": "The first sitemap",
+              "dense": true,
+              "caption": {
+                "text": "The first sitemap"
+              }
+            },
+            {
+              "src": "images/projects/aar-construction/10-sitemap-two-forms.webp",
+              "width": 808,
+              "height": 654,
+              "alt": "It still had two request forms. I later merged them into one.",
+              "dense": true,
+              "caption": {
+                "text": "It still had two request forms. I later merged them into one."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Structure",
+      "id": "the-structure"
+    },
+    {
+      "heading": "The flow",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "Architects and homeowners arrive differently and need different proof, but both paths end with a request to the same small team. I mapped all three sides, from the first visit to the next job."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/aar-construction/11-user-flow.webp",
+              "width": 2192,
+              "height": 1268,
+              "alt": "Top to bottom: architect, AAR’s team, homeowner",
+              "dense": true,
+              "caption": {
+                "text": "Top to bottom: architect, AAR’s team, homeowner"
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Flow",
+      "id": "the-flow"
+    },
+    {
+      "heading": "The wireframes",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "Before any visual design, I shared low-fidelity versions of the pages on desktop and phone. They showed AAR how the site was structured, and where their photos and words would go."
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 3,
+          "items": [
+            {
+              "src": "images/projects/aar-construction/12-home.webp",
+              "width": 708,
+              "height": 936,
+              "alt": "Home leads with the work.",
+              "caption": {
+                "text": "Home leads with the work."
+              }
+            },
+            {
+              "src": "images/projects/aar-construction/13-professionals.webp",
+              "width": 708,
+              "height": 936,
+              "alt": "Architects get a page of their own, with the PDF.",
+              "caption": {
+                "text": "Architects get a page of their own, with the PDF."
+              }
+            },
+            {
+              "src": "images/projects/aar-construction/14-contact.webp",
+              "width": 708,
+              "height": 936,
+              "alt": "Contact still had two forms: bid or estimate.",
+              "caption": {
+                "text": "Contact still had two forms: bid or estimate."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Wireframes",
+      "id": "the-wireframes"
+    },
+    {
+      "heading": "The decisions",
+      "blocks": [
+        {
+          "type": "decisions",
+          "items": [
+            {
+              "title": "One form for everyone",
+              "why": "My first designs had separate forms for bids and estimates. The client’s feedback showed that was more than people needed.",
+              "gaveUp": "A form made for each audience. Optional fields for company and drawings cover the gap.",
+              "image": {
+                "src": "images/projects/aar-construction/15-evidence.webp",
+                "width": 1114,
+                "height": 988,
+                "alt": "The single inquiry form on the live site."
+              }
+            },
+            {
+              "title": "A page for each audience",
+              "why": "Homeowners, businesses and architects come with different questions, so each gets their own page. All three lead to the same form.",
+              "gaveUp": "Time. I worked closely with AAR to gather more than a dozen photos, the copy and a brand video for the About page. The hardest part was making each page specific to its audience while still giving architects what they needed.",
+              "image": {
+                "src": "images/projects/aar-construction/16-evidence.webp",
+                "width": 1114,
+                "height": 988,
+                "alt": "The separate pages for each audience on the live site."
+              }
+            },
+            {
+              "title": "Three directions before one",
+              "why": "I showed the client three looks to compare, so we agreed on the direction before I built anything.",
+              "gaveUp": "Time on the print portfolio. Exploring three designs left less of it, though in the end the portfolio only needed small edits.",
+              "image": {
+                "src": "images/projects/aar-construction/17-evidence.webp",
+                "width": 1114,
+                "height": 988,
+                "alt": "Three different visual directions for the AAR website, side by side."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Decisions",
+      "id": "the-decisions"
+    },
+    {
+      "heading": "A closer look",
+      "blocks": [
+        {
+          "type": "images",
+          "columns": 1,
+          "items": [
+            {
+              "src": "images/projects/aar-construction/18-portfolio.webp",
+              "width": 2192,
+              "height": 1270,
+              "alt": "11 projects, easy to compare. Each one has a photo, a town and the kind of work, so people can find a project like theirs.",
+              "caption": {
+                "title": "11 projects, easy to compare",
+                "text": "Each one has a photo, a town and the kind of work, so people can find a project like theirs."
+              }
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 2,
+          "items": [
+            {
+              "src": "images/projects/aar-construction/19-process.webp",
+              "width": 1072,
+              "height": 960,
+              "alt": "Before, plan and after. Homeowners can follow one bathroom from bare walls to finished room.",
+              "caption": {
+                "title": "Before, plan and after",
+                "text": "Homeowners can follow one bathroom from bare walls to finished room."
+              }
+            },
+            {
+              "src": "images/projects/aar-construction/20-pdf.webp",
+              "width": 1072,
+              "height": 960,
+              "alt": "A PDF to pass along. Architects can download the portfolio and send it to a client.",
+              "caption": {
+                "title": "A PDF to pass along",
+                "text": "Architects can download the portfolio and send it to a client."
+              }
+            }
+          ]
+        }
+      ],
+      "index": "Closer look",
+      "id": "a-closer-look"
+    },
+    {
+      "heading": "The resolution",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "The new site is live. It has a page for each audience, one form for everyone, and a printable portfolio that architects can share."
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Visit the live site",
+          "href": "https://www.aarconstructioncorp.com/"
+        }
+      ],
+      "index": "Resolution",
+      "id": "the-resolution"
+    },
+    {
+      "heading": "What I’d do next",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "I’d try another layout for the homepage hero, perhaps with the image on the right and the headline on the left. I’d also explore icons in the “Who we build for” section, so commercial, residential and professional are easier to tell apart. The client didn’t ask for that one, but I think it would help."
+          ]
+        }
+      ],
+      "index": "What’s next",
+      "id": "what-id-do-next"
+    },
+    {
+      "heading": "How we worked",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "AAR and I met often and kept everything in one shared Google Drive, with a doc for the copy on each page. Photos, edits and feedback all lived in one place, which kept the design work moving."
+          ]
+        }
+      ],
+      "id": "how-we-worked"
+    },
+    {
+      "heading": "Where AI helped",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "I built the site in HTML, CSS, React and Tailwind with GitHub Copilot, which helped me go from first meeting to launch in about six weeks. I checked the writing on every page myself."
+          ]
+        }
+      ],
+      "id": "where-ai-helped"
+    }
+  ],
+  "next": {
+    "slug": "infusion-locator",
+    "title": "Put the map beside the list.",
+    "name": "Infusion locator"
+  }
+}

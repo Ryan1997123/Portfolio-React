@@ -3,49 +3,42 @@ import { useInView, useReducedMotion } from "motion/react";
 import { Typewriter } from "motion-plus/react";
 import { Link, useLocation } from "react-router-dom";
 import { DownloadSimple } from "@phosphor-icons/react";
-import resumePdf from "../assets/resume/Ryan_Monaghan_Resume_2026_Updated.pdf?url";
 import { BehanceIcon, GithubIcon, LinkedinIcon } from "../components/ui/SocialIcons";
 import mouseIcon from "../assets/mouse_icon.svg";
-import { LanguageSwitcher } from "../components/ui/LanguageSwitcher";
-import { ThemeSwitcher } from "../components/ui/ThemeSwitcher";
 import { projects } from "../data/projects";
 import { getHeroImageSource, thumbnailImages } from "../data/project-images";
-import { useLanguage } from "../lib/LanguageContext";
-import { useTheme } from "../lib/ThemeContext";
 import { getPageMetadata, getStructuredData } from "../seo";
 import "./portfolio-pages.css";
 
 function usePageSEO() {
-  const { lang, t, translateProject } = useLanguage();
   const { pathname } = useLocation();
 
   useEffect(() => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = "en";
 
     const metadata = getPageMetadata(pathname);
     let pageTitle = metadata.title;
     let pageDescription = metadata.description;
 
     if (pathname === "/about") {
-      pageTitle = `${t("aboutEyebrow")} | Ryan Monaghan — Product Designer`;
-      pageDescription = t("aboutSummaryCopy");
+      pageTitle = "ABOUT | Ryan Monaghan — Product Designer";
+      pageDescription = "I am a user-focused product designer with a foundation in computer science and over five years of experience transforming complex challenges into intuitive, user-centered digital products that improve clarity, trust, and decision-making.";
     } else if (pathname === "/work") {
-      pageTitle = `${t("workEyebrow")} | Selected Projects — Ryan Monaghan`;
-      pageDescription = t("workBody");
+      pageTitle = "WORK | Selected Projects — Ryan Monaghan";
+      pageDescription = "I work across healthcare, digital products, and visual design, helping turn complex ideas into clear, useful experiences.";
     } else if (pathname.startsWith("/work/")) {
       const slug = pathname.replace("/work/", "");
       const rawProject = projects.find((project) => project.slug === slug);
       if (rawProject) {
-        const project = translateProject(rawProject);
-        pageTitle = `${project.title} — Case Study | Ryan Monaghan`;
-        pageDescription = project.summary || project.description;
+        pageTitle = `${rawProject.title} — Case Study | Ryan Monaghan`;
+        pageDescription = rawProject.summary || rawProject.description;
       }
     } else if (pathname === "/photography") {
-      pageTitle = `${t("photoEyebrow")} | Photographs by Ryan Monaghan`;
-      pageDescription = t("photoBody");
+      pageTitle = "PHOTOGRAPHY | Photographs by Ryan Monaghan";
+      pageDescription = "Photos I have taken along the way, from places I have visited to details I did not want to forget.";
     } else if (pathname === "/contact") {
-      pageTitle = `${t("contactEyebrow")} | Get in Touch — Ryan Monaghan`;
-      pageDescription = t("contactBody");
+      pageTitle = "CONTACT | Get in Touch — Ryan Monaghan";
+      pageDescription = "For roles, collaborations, commissions, and thoughtful questions, email me directly.";
     }
 
     document.title = pageTitle;
@@ -85,20 +78,18 @@ function usePageSEO() {
         }),
       );
     }
-  }, [pathname, lang, t, translateProject]);
+  }, [pathname]);
 }
 
 export function SiteLayout({ children }) {
-  const { t } = useLanguage();
-  const { theme } = useTheme();
   const { pathname } = useLocation();
   usePageSEO();
   const navItems = [
-    ["/", t("home")],
-    ["/about", t("about")],
-    ["/work", t("work")],
-    ["/photography", t("photography")],
-    ["/contact", t("contact")],
+    ["/", "Home"],
+    ["/about", "About"],
+    ["/work", "Work"],
+    ["/photography", "Photography"],
+    ["/contact", "Contact"],
   ];
   const [menuOpen, setMenuOpen] = useState(false);
   const menuToggleRef = useRef(null);
@@ -158,7 +149,6 @@ export function SiteLayout({ children }) {
   return (
     <div
       className="portfolio-shell min-h-screen bg-[#0A0A0A] text-zinc-100"
-      data-theme={theme}
     >
       <a
         href="#main-content"
@@ -195,21 +185,17 @@ export function SiteLayout({ children }) {
             </Link>
           ))}
           <a
-            href={resumePdf}
-            download="Ryan_Monaghan_Resume_2026_Updated.pdf"
+            href="/Ryan-Monaghan-Resume.pdf"
+            download="Ryan-Monaghan-Resume.pdf"
             className="site-nav-resume-btn"
             data-cursor="pointer"
-            aria-label={`${t("downloadResume")}`}
+            aria-label="Download resume"
           >
-            <span>{t("resume")}</span>
+            <span>Resume</span>
             <DownloadSimple size={13} weight="bold" aria-hidden="true" />
           </a>
-          <ThemeSwitcher />
-          <LanguageSwitcher />
         </nav>
         <div className="flex items-center gap-2 md:hidden">
-          <ThemeSwitcher />
-          <LanguageSwitcher />
           <button
             type="button"
             data-cursor="pointer"
@@ -262,13 +248,13 @@ export function SiteLayout({ children }) {
                   style={{ animationDelay: `${0.5 + navItems.length * 0.06}s` }}
                 >
                   <a
-                    href={resumePdf}
-                    download="Ryan_Monaghan_Resume_2026_Updated.pdf"
+                    href="/Ryan-Monaghan-Resume.pdf"
+                    download="Ryan-Monaghan-Resume.pdf"
                     className="site-nav-resume-btn inline-flex"
                     data-cursor="pointer"
                     onClick={() => setMenuOpen(false)}
                   >
-                    <span>{t("downloadResume")}</span>
+                    <span>Download resume</span>
                     <DownloadSimple size={14} weight="bold" aria-hidden="true" />
                   </a>
                 </div>
@@ -282,13 +268,12 @@ export function SiteLayout({ children }) {
 }
 
 function FooterReveal({ children }) {
-  const { t } = useLanguage();
   const navItems = [
-    ["/", t("home")],
-    ["/about", t("about")],
-    ["/work", t("work")],
-    ["/photography", t("photography")],
-    ["/contact", t("contact")],
+    ["/", "Home"],
+    ["/about", "About"],
+    ["/work", "Work"],
+    ["/photography", "Photography"],
+    ["/contact", "Contact"],
   ];
   return (
     <div className="footer-reveal-shell">
@@ -305,7 +290,7 @@ function FooterReveal({ children }) {
             <div className="reveal-footer-inner">
               <div className="reveal-footer-columns">
                 <section>
-                  <h2>{t("quickLinks")}</h2>
+                  <h2>QUICK LINKS</h2>
                   <nav aria-label="Footer navigation">
                     {navItems.map(([path, label]) => (
                       <Link key={path} to={path}>
@@ -315,7 +300,7 @@ function FooterReveal({ children }) {
                   </nav>
                 </section>
                 <section>
-                  <h2>{t("getInTouch")}</h2>
+                  <h2>GET IN TOUCH</h2>
                   <div className="reveal-footer-socials">
                     <a href="https://github.com" aria-label="GitHub" target="_blank" rel="noreferrer">
                       <GithubIcon size={44} />
@@ -330,7 +315,7 @@ function FooterReveal({ children }) {
                 </section>
               </div>
               <div className="reveal-footer-bottom">
-                <span>{t("codedBy")}</span>
+                <span>Coded and designed by Ryan Monaghan</span>
                 <span>© 2026</span>
               </div>
             </div>

@@ -1,21 +1,18 @@
 import { DownloadSimple } from "@phosphor-icons/react";
 import { useState } from "react";
-import resumePdf from "../assets/resume/Ryan_Monaghan_Resume_2026_Updated.pdf?url";
 import { projects } from "../data/projects";
-import { useLanguage } from "../lib/LanguageContext";
 import { PageIntro, ProjectCard, SiteLayout } from "./site-layout";
 
 const WORK_FILTERS = [
-  { key: "all", labelKey: "workFilterAll" },
-  { key: "website", labelKey: "workFilterWebsite" },
-  { key: "mobile", labelKey: "workFilterMobile" },
-  { key: "saas", labelKey: "workFilterSaas" },
-  { key: "booth", labelKey: "workFilterBooth" },
-  { key: "graphic", labelKey: "workFilterGraphic" },
+  { key: "all", label: "All" },
+  { key: "website", label: "Websites" },
+  { key: "mobile", label: "Mobile Apps" },
+  { key: "saas", label: "SaaS" },
+  { key: "booth", label: "Booths" },
+  { key: "graphic", label: "Graphic Design" },
 ];
 
 export function WorkPage() {
-  const { t, translateProject } = useLanguage();
   const [activeFilter, setActiveFilter] = useState("all");
 
   const filteredProjects = projects.filter(
@@ -27,12 +24,12 @@ export function WorkPage() {
       <div className="work-page">
         <PageIntro
           className="work-page-intro"
-          eyebrow={t("workEyebrow")}
-          title={t("workTitle")}
-          body={t("workBody")}
+          eyebrow="WORK"
+          title="Selected projects."
+          body="I work across healthcare, digital products, and visual design, helping turn complex ideas into clear, useful experiences."
         />
         <div className="work-page-filters mx-auto flex max-w-7xl flex-wrap gap-2 px-6 pb-8 sm:px-10 lg:px-14">
-          {WORK_FILTERS.map(({ key, labelKey }) => (
+            {WORK_FILTERS.map(({ key, label }) => (
             <button
               key={key}
               type="button"
@@ -41,14 +38,13 @@ export function WorkPage() {
               aria-pressed={activeFilter === key}
               onClick={() => setActiveFilter(key)}
             >
-              {t(labelKey)}
+              {label}
             </button>
           ))}
         </div>
         <section className="work-project-grid mx-auto grid max-w-7xl auto-rows-fr gap-3 px-6 pb-24 sm:px-10 md:grid-cols-2 lg:px-14">
           {filteredProjects.map((rawProject, index) => {
-            const project = translateProject(rawProject);
-            return <ProjectCard key={project.slug} project={project} index={index} />;
+            return <ProjectCard key={rawProject.slug} project={rawProject} index={index} />;
           })}
         </section>
       </div>
@@ -57,22 +53,20 @@ export function WorkPage() {
 }
 
 export function ContactPage() {
-  const { t } = useLanguage();
-
   return (
     <SiteLayout>
       <div className="contact-page">
         <PageIntro
-          eyebrow={t("contactEyebrow")}
-          title={t("contactTitle")}
-          body={t("contactBody")}
+          eyebrow="CONTACT"
+          title="Hiring or building something great? Let’s talk."
+          body="For roles, collaborations, commissions, and thoughtful questions, email me directly."
         />
         <section className="mx-auto max-w-7xl px-6 pb-32 sm:px-10 lg:px-14">
           <a
             href="mailto:ryandesigns970501@gmail.com"
             className="group inline-flex items-center gap-4 border-b border-[#B10E1E] pb-3 text-2xl text-zinc-100 transition-colors hover:text-[#B10E1E] sm:text-4xl"
           >
-            {t("emailMe")} {" "}
+            Email me here{" "}
             <span className="text-[#B10E1E] transition-transform group-hover:translate-x-2">
               ↗
             </span>
@@ -133,10 +127,10 @@ export function ContactPage() {
           <div className="about-actions mt-10">
             <a
               className="about-action about-action-primary"
-              href={resumePdf}
-              download="Ryan_Monaghan_Resume_2026_Updated.pdf"
+              href="/Ryan-Monaghan-Resume.pdf"
+              download="Ryan-Monaghan-Resume.pdf"
             >
-              <span>{t("downloadResume")}</span>
+              <span>Download resume</span>
               <DownloadSimple size={18} weight="bold" aria-hidden="true" />
             </a>
           </div>

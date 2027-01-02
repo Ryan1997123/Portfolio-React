@@ -66,7 +66,6 @@ export const projects = [
   },
   {
     slug: 'velocity',
-    protected: true,
     title: 'ICOTYDE withMe HCP',
     category: 'PRODUCT DESIGN / RESPONSIVE WEBSITE',
     type: 'website',
@@ -209,7 +208,6 @@ export const projects = [
   },
   {
     slug: 'imaavy-caregiver-resource',
-    protected: true,
     title: 'IMAAVY Caregiver Resource',
     category: 'PRODUCT DESIGN / RESPONSIVE WEBSITE',
     type: 'website',
@@ -457,7 +455,6 @@ export const projects = [
   },
   {
     slug: 'gl-hcp-ectrims-booth',
-    protected: true,
     title: 'GL HCP ECTRIMS Booth',
     category: 'PRODUCT DESIGN / INTERACTIVE VISUAL AID',
     type: 'booth',
@@ -497,7 +494,6 @@ export const projects = [
   },
   {
     slug: 'lilly-alzheimers-digital-panels',
-    protected: true,
     title: 'Lilly Alzheimer\'s Digital Panels',
     category: 'BOOTHS / INTERACTIVE EXPERIENCE',
     type: 'booth',
