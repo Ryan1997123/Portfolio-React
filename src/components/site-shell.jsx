@@ -65,18 +65,11 @@ export function SiteShell({ children, showFooter = true }) {
       const updateFeaturedColor = () => {
         const viewportMarker = window.innerHeight * 0.42;
         let active = null;
-        let distance = Infinity;
 
+        // The cards stack, so the last one to pass the marker is the one on top.
         featured.forEach((item) => {
           const rect = item.getBoundingClientRect();
-          if (rect.bottom > 0 && rect.top < window.innerHeight) {
-            const itemMarker = Math.max(rect.top, 0) + Math.min(rect.height, window.innerHeight) * 0.5;
-            const nextDistance = Math.abs(itemMarker - viewportMarker);
-            if (nextDistance < distance) {
-              distance = nextDistance;
-              active = item.dataset.homeFeatured;
-            }
-          }
+          if (rect.top < viewportMarker && rect.bottom > 90) active = item.dataset.homeFeatured;
         });
 
         setNavColor(active ? (featuredNavColors[active] || "#ffffff") : "#ffffff");

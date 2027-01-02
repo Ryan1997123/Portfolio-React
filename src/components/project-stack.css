@@ -1,0 +1,22 @@
+.project-stack { display: flex; flex-direction: column; gap: 40px; }
+
+.project-stack.is-stacked .project-stack-card { position: sticky; top: var(--stack-top); }
+
+.project-stack-inner { transform-origin: 50% 0; }
+
+.project-stack .home-featured-project {
+  min-height: var(--card-height, 0);
+  padding: 48px;
+  border-radius: 4px;
+  background: var(--card-color, var(--page));
+}
+
+/* The image background matches the card, so only the screens seem to float. */
+.project-stack .image-reveal > span { overflow: hidden; border-radius: 4px; }
+
+.project-stack .home-featured-caption > span:not(.text-link) { color: var(--ink); }
+
+@media (max-width: 899px) {
+  .project-stack { gap: 24px; }
+  .project-stack .home-featured-project { padding: 20px 20px 32px; }
+}

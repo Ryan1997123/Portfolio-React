@@ -4,8 +4,18 @@ import pages from "../data/site/pages.json";
 import { SiteShell } from "../components/site-shell";
 import { CountUp, ImageReveal, Reveal, RiseTitle } from "../components/motion";
 import { ProjectLink } from "../components/project-link";
+import { DriftFigure, ProjectStack } from "../components/project-stack";
 import { Portrait } from "../components/portrait";
 import "./redesign-pages.css";
+
+// These match the backgrounds of the project images.
+const cardColors = {
+  icotyde: "#dccff6",
+  "aar-construction": "#ffcc00",
+  "tremfya-unmet-need": "#fadcd8",
+};
+
+const photoDrift = [14, 44, -14];
 
 const imagePath = (src) => `/${src.replace(/^\/+/, "")}`;
 
@@ -87,13 +97,14 @@ export function HomePage() {
 
         <StatList items={home.stats} className="home-stats" />
 
-        <section className="home-featured-list" aria-label="Featured projects">
+        <ProjectStack className="home-featured-list" aria-label="Featured projects">
           {home.featured.map((project) => (
             <ProjectLink
               className="home-featured-project"
               data-home-featured={project.slug}
               key={project.slug}
               slug={project.slug}
+              style={{ "--card-color": cardColors[project.slug] }}
             >
               <ImageReveal><ContentImage image={project.image} className="home-featured-image" /></ImageReveal>
               <div className="home-featured-copy">
@@ -107,7 +118,7 @@ export function HomePage() {
               </div>
             </ProjectLink>
           ))}
-        </section>
+        </ProjectStack>
 
         <section className="home-more-projects">
           <PageSectionHeading>{home.more.heading}</PageSectionHeading>
@@ -244,11 +255,11 @@ export function AboutPage() {
         </div>
 
         <div className="about-photo-grid">
-          {about.photos.map((photo) => (
-            <figure key={photo.src}>
+          {about.photos.map((photo, index) => (
+            <DriftFigure key={photo.src} distance={photoDrift[index % photoDrift.length]}>
               <ContentImage image={photo} />
               <figcaption>{photo.caption}</figcaption>
-            </figure>
+            </DriftFigure>
           ))}
         </div>
 

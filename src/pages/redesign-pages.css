@@ -73,8 +73,6 @@
 }
 
 .home-featured-list {
-  display: grid;
-  gap: 96px;
   margin-top: 96px;
 }
 
